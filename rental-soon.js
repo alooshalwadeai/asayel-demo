@@ -58,7 +58,23 @@
     },
     render: function (app) {
       document.title = 'الإيجار · قريبًا | شركة أصايل المنصورة';
-      app.innerHTML = '<main class="z28r" dir="rtl" style="min-height:70vh;display:grid;place-items:center;text-align:center;padding:24px"><div class="z28rc"><h1>خدمة الإيجار</h1><p>قريبًا</p><a class="z28rb" href="/#/Landing">الرجوع للصفحة الرئيسية</a></div></main>';
+      app.innerHTML = '<main class="z28r rsoon" dir="rtl"><div class="z28rc rsoon-card">' +
+        '<div class="rsoon-co">شركة أصايل المنصورة للاستقدام</div>' +
+        '<div class="rsoon-ic" aria-hidden="true">🏠</div>' +
+        '<h1 class="rsoon-t">خدمة الإيجار</h1>' +
+        '<p class="rsoon-soon">قريبًا</p>' +
+        '<a class="z28rb rsoon-b" href="/#/Landing">الرجوع للصفحة الرئيسية</a></div></main>';
+      if (!document.getElementById('rsoon-css')) {
+        var st = document.createElement('style'); st.id = 'rsoon-css';
+        st.textContent = '.rsoon{min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;background:#0E2747}' +
+          '.rsoon-card{max-width:560px;width:calc(100% - 32px);box-sizing:border-box;margin:0 auto;background:#fff;border-radius:26px;padding:40px 28px;box-shadow:0 24px 60px rgba(0,0,0,.3)}' +
+          '.rsoon-card .rsoon-co{font:800 clamp(24px,4.5vw,34px) "Reem Kufi","IBM Plex Sans Arabic",Tajawal,sans-serif;color:#0E2747;line-height:1.4}' +
+          '.rsoon-card .rsoon-ic{font-size:46px;margin:18px 0 4px}.rsoon-card .rsoon-t{font:800 clamp(22px,4vw,30px) Tajawal,sans-serif;color:#1D5FA8;margin:0}' +
+          '.rsoon-card .rsoon-soon{font:900 clamp(64px,16vw,120px)/1.15 "Reem Kufi",Tajawal,sans-serif;color:#C8102E;margin:6px 0 26px}' +
+          '.rsoon-card .rsoon-b{display:inline-block;background:#1D5FA8;color:#fff;text-decoration:none;font:700 17px Tajawal,sans-serif;border-radius:14px;padding:14px 26px}';
+        document.head.appendChild(st);
+      }
+      document.body.style.background = '#0E2747';
     }
   };
 })();
