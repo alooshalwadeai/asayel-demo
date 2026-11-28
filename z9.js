@@ -24,10 +24,11 @@
     med: '<path d="M14 8v10a8 8 0 0 0 16 0V8"/><path d="M22 26v5a7 7 0 0 0 14 0v-3"/><circle cx="36" cy="25" r="3"/>',
     visa: '<rect x="10" y="7" width="26" height="34" rx="3"/><circle cx="23" cy="19" r="6"/><path d="M17 19h12M23 13c-2.5 3-2.5 9 0 12M23 13c2.5 3 2.5 9 0 12"/><rect x="22" y="29" width="20" height="10" rx="2" fill="#071B33"/><text x="32" y="37" text-anchor="middle" font-size="7" font-weight="800" stroke="none" fill="#3FE0F0" font-family="Arial">VISA</text>',
     plane: '<g transform="translate(25 3) rotate(55 0 0) scale(1.45)"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" stroke-width="1.6"/></g><path d="M9 38c9 4 21 3 31-4"/>',
+    permit: '<path d="M12 7h17l7 7v27H12z"/><path d="M29 7v7h7"/><path d="M17 20h13M17 26h8"/><circle cx="30" cy="33" r="5"/><path d="M27.8 33l1.6 1.6 3-3.2"/>',
     home: '<path d="M8 24L24 10l16 14"/><path d="M13 20v18h11"/><path d="M24 38v-9h6"/>'
   };
   function ico(k, chk) { return '<svg viewBox="0 0 48 48" aria-hidden="true">' + I[k] + '</svg>' + (chk ? '<em aria-hidden="true">✓</em>' : ''); }
-  var STEPS = [['pick', 'اختيار العاملة', 1], ['doc', 'عقد مساند'], ['med', 'الفحص الطبي'], ['visa', 'التأشير'], ['plane', 'الرحلة'], ['home', 'الاستلام', 1]];
+  var STEPS = [['pick', 'اختيار العاملة', 1], ['doc', 'عقد مساند'], ['med', 'الفحص الطبي'], ['visa', 'التأشير'], ['permit', 'تصريح السفر'], ['plane', 'الرحلة'], ['home', 'الاستلام', 1]];
 
   function html() {
     var svg = '<svg class="z9ln" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">' + C.map(function (c) { return '<path d="' + curve(c[2], c[3]) + '"/>'; }).join('') + '</svg>';
@@ -59,7 +60,7 @@
     '.z9pln{position:absolute;left:55%;top:19%;width:clamp(30px,4vw,54px);transform:translate(-50%,-50%) rotate(62deg);z-index:2}.z9pln svg{width:100%;fill:#E6F6FF;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}' +
     '.z9tr{display:flex;align-items:center;gap:24px;border:1px solid rgba(63,224,240,.28);background:rgba(16,58,82,.45);border-radius:26px;padding:24px 28px}' +
     '.z9tt{color:#F2B544;font-size:clamp(18px,1.9vw,26px);font-weight:900;white-space:nowrap;padding-inline-end:22px;border-inline-end:2px solid rgba(255,255,255,.18)}' +
-    '.z9tr ol{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(6,1fr);position:relative}' +
+    '.z9tr ol{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-template-columns:repeat(7,1fr);position:relative}' +
     '.z9tr ol:before{content:"";position:absolute;top:calc(clamp(56px,6.6vw,104px)/2);inset-inline:8%;height:2px;background:#2ED3E6;opacity:.8}' +
     '.z9tr li{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}' +
     '.z9tr li i{position:relative;width:clamp(56px,6.6vw,104px);aspect-ratio:1;border-radius:50%;border:3px solid #2ED3E6;background:#0A2340;display:flex;align-items:center;justify-content:center;box-shadow:0 0 18px rgba(46,211,230,.25)}' +
