@@ -37,7 +37,7 @@
       '<span class="z9pl"><b>استقدام العمالة المنزلية</b> لجميع مناطق المملكة</span>' +
       '<h1>من بلدها…<br><span>إلى بيتك</span> بأمان</h1>' +
       '<p>نتابع طلبك من اختيار السيرة الذاتية حتى وصول العاملة واستلامها.</p>' +
-      '<div class="z9bt"><a class="z9b1" href="#/CustomerLogin">ابدأ طلب الاستقدام</a><a class="z9b2" href="#/CustomerLogin">طلب خدمة التأجير</a></div></div>' +
+      '<div class="z9bt"><a class="z9b1" href="#/CustomerLogin">ابدأ طلب الاستقدام</a><a class="z9b2" href="#/RentSoon">طلب عاملة للإيجار <small class="z9soon">قريبًا</small></a></div></div>' +
       '<div class="z9map" aria-label="الدول التي نستقدم منها إلى نجران" role="img">' + svg +
       '<span class="z9pln" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg></span>' + pills +
       '<span class="z9nj" style="left:' + (NJ[0] / 8) + '%;top:' + (NJ[1] / 6) + '%"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>نجران</span></div>' +
@@ -51,7 +51,7 @@
     '.z9tx h1{font-size:clamp(40px,5.6vw,78px);line-height:1.18;font-weight:900;margin:22px 0 16px;color:#fff;letter-spacing:0}.z9tx h1 span{color:#3DA5FF}' +
     '.z9tx p{font-size:clamp(15px,1.4vw,19px);color:#DCE6F2;margin:0 0 26px;line-height:1.8}' +
     '.z9bt{display:flex;gap:14px;flex-wrap:wrap}.z9bt a{flex:1 1 200px;max-width:330px;text-align:center;font-weight:800;font-size:clamp(16px,1.5vw,20px);padding:17px 22px;border-radius:14px;text-decoration:none;color:#fff!important;transition:transform .15s,filter .15s}.z9bt a:hover{transform:translateY(-2px);filter:brightness(1.08)}' +
-    '.z9b1{background:linear-gradient(180deg,#2F7BFF,#1259F0);box-shadow:0 10px 28px rgba(31,107,255,.45)}.z9b2{background:linear-gradient(180deg,#1FA374,#12855C);box-shadow:0 10px 28px rgba(18,133,92,.35);border:1px solid rgba(255,255,255,.18)}' +
+    '.z9b1{background:linear-gradient(180deg,#2F7BFF,#1259F0);box-shadow:0 10px 28px rgba(31,107,255,.45)}.z9b2{background:linear-gradient(180deg,#1FA374,#12855C);box-shadow:0 10px 28px rgba(18,133,92,.35);border:1px solid rgba(255,255,255,.18)}.z9b2 .z9soon{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:999px;background:#FFD23F;color:#0B1F3A!important;opacity:1!important;-webkit-text-fill-color:#0B1F3A;font-size:.78em;font-weight:800;vertical-align:middle}' +
     '.z9map{position:relative;aspect-ratio:4/3;width:100%;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:22px 22px;border-radius:20px}' +
     '.z9ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.z9ln path{fill:none;stroke:#2ED3E6;stroke-width:2;stroke-dasharray:6 6;opacity:.85;vector-effect:non-scaling-stroke}' +
     '.z9p{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:9px;background:#fff;color:#0B1B2E;border-radius:999px;padding:7px 16px 7px 10px;font-weight:800;font-size:clamp(11px,1.25vw,17px);box-shadow:0 8px 22px rgba(0,0,0,.35);white-space:nowrap;z-index:2}' +
