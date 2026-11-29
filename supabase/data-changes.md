@@ -29,3 +29,9 @@
 - إنشاء 8 حسابات موظفين بنفس أسماء حسابات الإيواء ورمز مؤقت 1234 (يغيّره علي لاحقًا): مدير المكتب، علي الوادعي، المشرف، نور، ابو مازن (`shelter_admin`) · محمد علي ابو حاسره، راكان البديدي (`shelter`) · ضيف (`shelter_view`). حسابا «علي الوادعي» في Floot صارا حسابًا واحدًا.
 - قرار علي: Floot هو الأساس حاليًا. حساب ربط خاص `floot-sync@sync.asayel.app` (ليس موظفًا) يستخدمه Floot كل ساعة (طلب علي) لإرسال الجديد (`helpers/syncToAsayel` + `static/__dev/scheduled-jobs.json` في مشروع Floot). رمزه محفوظ في أسرار Floot فقط (`ASAYEL_SYNC_PASSWORD`). دوال التعديل في برنامجنا موقوفة حتى التحويل الكامل.
 - الإشعارات والتنويهات الرسمية لكل البرنامج: جداول `notices` و`notice_recipients` وحاوية `notices` (أُرسل تنويه اختبار واحد ثم حُذف).
+
+## 29/11/2026 — إلغاء نسخة المكاتب (SaaS) بطلب علي
+- علي قرر الاكتفاء ببرنامج أصايل وحده على asayel-demo.vercel.app مع قاعدته `asayel-unified` (`rmhkmutxptwdvcorcfyy`)، وإلغاء أي نسخة لشركات أخرى.
+- أُوقف (pause) مشروع Supabase `asayel-saas-staging` (`injumfjfjchpshtuepqe`). الحذف النهائي من لوحة Supabase بيد علي.
+- مشروعا Vercel `asayel-saas-preview` (نسخة المكاتب) و`asayel-mansoura` (برنامج الإيجار القديم) يُحذفان من لوحة Vercel بيد علي.
+- الفرعان `deploy/saas` و`claude/saas-stage1` باقيان في المستودع ولا يُنشران بعد حذف مشروع Vercel.
