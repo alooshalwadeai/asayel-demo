@@ -81,10 +81,14 @@
   }
 
   /* ---------------------------------------------------------------- tilt */
+  // كل بطاقة خدمة تأخذ سماكة ثلاثية الأبعاد (fx-card) على كل الأجهزة؛
+  // الميلان مع المؤشر وطفو الأيقونة للأجهزة ذات الفأرة فقط.
   function tilt(card) {
-    if (!FINE || RM || card.__fx) return; card.__fx = 1;
+    if (card.__fx) return; card.__fx = 1;
+    card.classList.add('fx-card');
+    if (!FINE || RM) return;
     card.classList.add('fx-tilt');
-    var g = document.createElement('i'); g.className = 'fx-glare'; g.setAttribute('aria-hidden', 'true'); card.appendChild(g);
+    var g = document.createElement('span'); g.className = 'fx-glare'; g.setAttribute('aria-hidden', 'true'); card.appendChild(g);
     var raf = 0, tx = 0, ty = 0;
     card.addEventListener('pointermove', function (e) {
       var r = card.getBoundingClientRect();
@@ -354,7 +358,7 @@
     }
     journey(lpg.querySelector('.z9tr'));
     iconize(lpg);
-    [].forEach.call(lpg.querySelectorAll('.lsv'), tilt);
+    [].forEach.call(lpg.querySelectorAll('.lsv,.z6sc'), tilt);
   }
   var pend = 0;
   function schedule() { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; try { enhance(); } catch (e) { } }); }
