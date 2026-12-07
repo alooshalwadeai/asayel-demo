@@ -40,6 +40,31 @@ nav .logout{margin-top:auto;display:flex;align-items:center;min-height:40px;padd
 #pin .shake{animation:sh .35s}
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 </style>
+<meta name="description" content="أصايل المنصورة للاستقدام في نجران: استقدام العمالة المنزلية والسائقين لجميع مناطق المملكة عبر منصة مساند، مع متابعة الطلب من اختيار السيرة الذاتية حتى الوصول.">
+<link rel="canonical" href="https://asayel-demo.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="أصايل المنصورة للاستقدام">
+<meta property="og:title" content="أصايل المنصورة للاستقدام · لجودة الاختيار وراحة البال">
+<meta property="og:description" content="استقدام العمالة المنزلية والسائقين لجميع مناطق المملكة عبر منصة مساند، ومتابعة طلبك حتى الوصول.">
+<meta property="og:url" content="https://asayel-demo.vercel.app/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"EmploymentAgency","name":"أصايل المنصورة للاستقدام","slogan":"لجودة الاختيار وراحة البال","url":"https://asayel-demo.vercel.app/","telephone":["+966555037427","+966533317417","+966533969799"],"address":{"@type":"PostalAddress","streetAddress":"حي الفيصلية، شارع الملك فيصل بن عبدالعزيز آل سعود، مقابل بوابة تدريب حرس الحدود بالأملاح","addressLocality":"نجران","addressCountry":"SA"},"geo":{"@type":"GeoCoordinates","latitude":17.52208658170438,"longitude":44.23160878382623},"areaServed":{"@type":"Country","name":"المملكة العربية السعودية"}}
+</script>
+<link rel="stylesheet" href="a11y.css?v=1">
+<script>
+/* عميل Supabase واحد مشترك (بند 12): كل وحدة كانت تنشئ عميلًا خاصًا بها فتظهر تحذيرات
+   «Multiple GoTrueClient instances». العملاء غير المحفوظين (persistSession:false) بنفس
+   الإعدادات والتوكن يُعاد استخدامهم. العملاء المحفوظون (المحادثة) لا تُلمس. */
+(function(){var lib,cache={};
+function wrap(v){if(!v||!v.createClient||v.__shared)return v;var orig=v.createClient;
+v.createClient=function(u,k,o){var a=o&&o.auth;if(!a||a.persistSession!==false)return orig.apply(this,arguments);
+var c=JSON.parse(JSON.stringify(o));delete c.auth.storageKey;var key=u+'|'+k+'|'+JSON.stringify(c);
+return cache[key]||(cache[key]=orig.apply(this,arguments));};v.__shared=1;return v;}
+try{Object.defineProperty(window,'supabase',{configurable:true,get:function(){return lib},set:function(v){lib=wrap(v)}});}catch(e){}})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
 </head>
 <body>
 <div id="app"><p style="padding:60px;text-align:center;color:#4A5650">جارٍ فتح البرنامج…</p></div>

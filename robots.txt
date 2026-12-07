@@ -1,0 +1,12 @@
+# النسخة الحالية تجريبية: الصفحات معلّمة noindex.
+# عند الانتقال إلى الدومين الرسمي: احذف وسم noindex من index.html وغيّر الرابط أدناه.
+User-agent: *
+Allow: /
+Disallow: /s/
+Disallow: /c/
+Disallow: /b/
+Disallow: /supabase/
+Disallow: /tools/
+Disallow: /trial/
+
+Sitemap: https://asayel-demo.vercel.app/sitemap.xml

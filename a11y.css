@@ -1,0 +1,28 @@
+/* إمكانية الوصول (بند 13 و20 من تقرير الفحص · ديسمبر 2026)
+   - تباين ألوان الأزرار لا يقل عن 4.5:1 (معيار WCAG AA)
+   - مساحة لمس لا تقل عن 40px للروابط الصغيرة
+   - خطوط أكبر للنصوص الصغيرة جدًا
+   - إطار تركيز واضح لمن يستخدم لوحة المفاتيح
+   - احترام إعداد «تقليل الحركة» في الجهاز */
+
+/* الأزرار الزرقاء والخضراء الفاتحة: أبيض على #3D8BFF تباينه 3.3 فقط */
+.lpg .lmap .xbt:not(.ghost),
+.z21go{background:#1F63D6!important;border-color:#1F63D6!important}
+.lpg .lsv.rent .xbt{background:#167A55!important;border-color:#167A55!important}
+
+/* روابط التواصل والتذييل: مساحة لمس أكبر */
+.lpg .linfo .lic2 a,
+.lpg .lfoot a,
+.z5a a{display:inline-flex;align-items:center;min-height:40px;padding-block:4px}
+.lpg .lact .xbt{min-height:40px;display:inline-flex;align-items:center}
+
+/* النصوص الصغيرة جدًا */
+.z13cp{font-size:13px!important}
+.z9map .z9p b{font-size:13.5px}
+
+/* إطار التركيز */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #F2B544!important;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
