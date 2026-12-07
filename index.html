@@ -11,12 +11,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Reem+Kufi:wght@600;700&display=swap">
 <style>
-html,body{margin:0;background:#FBF7EF;font-family:'IBM Plex Sans Arabic',sans-serif}
+html,body{margin:0;background:#071B33;font-family:'IBM Plex Sans Arabic',sans-serif}
 #app{min-height:100vh}
+#app>p{color:#C9D6E8}
 #app>div{max-width:100%}
 nav .logout{margin-top:auto;display:flex;align-items:center;min-height:40px;padding:8px 10px;border-radius:10px;color:#F4C77A;font-size:14px;text-decoration:none;border:1px solid #3A4740}
 #demo{position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:50;writing-mode:vertical-rl;background:#A35F12;color:#fff;border:none;border-radius:0 12px 12px 0;padding:14px 8px;font:600 13px 'IBM Plex Sans Arabic',sans-serif;cursor:pointer;box-shadow:0 2px 10px #0003}
-@media (max-width:600px){#demo{font-size:10.5px;padding:10px 4px;top:auto;bottom:90px;transform:none;opacity:.92}}
+@media (max-width:600px){#demo{font-size:12px;padding:10px 5px;top:auto;bottom:90px;transform:none;opacity:.92}}
 #menu{position:fixed;left:0;top:0;bottom:0;width:270px;z-index:60;background:#fff;box-shadow:4px 0 24px #0003;overflow:auto;padding:18px 16px 30px;box-sizing:border-box;transform:translateX(-105%);transition:transform .2s;display:flex;flex-direction:column;gap:2px}
 .menu-open #menu{transform:none}
 #menu strong{font-size:13px;color:#8A4E0E;margin:14px 6px 4px}
@@ -69,7 +70,7 @@ try{Object.defineProperty(window,'supabase',{configurable:true,get:function(){re
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous"></script>
 </head>
 <body>
-<div id="app"><p style="padding:60px;text-align:center;color:#4A5650">جارٍ فتح البرنامج…</p></div>
+<div id="app"><p style="padding:60px;text-align:center">جارٍ فتح البرنامج…</p></div>
 <button id="demo" type="button" aria-label="قائمة صفحات النسخة التجريبية">نسخة تجريبية · كل الصفحات</button>
 <div id="shade" onclick="document.body.classList.remove('menu-open')"></div>
 <div id="menu" role="navigation" aria-label="صفحات النسخة التجريبية"></div>
