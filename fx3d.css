@@ -32,7 +32,46 @@
 .lpg .fx-tilt:hover{box-shadow:0 28px 50px -24px rgba(7,27,51,.45)}
 .lpg .fx-tilt .fx-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;mix-blend-mode:soft-light}
 
+/* ---- رحلة طلبك: عملات بارزة على مسار ---- */
+.lpg .fx-jr ol{perspective:700px}
+.lpg .fx-jr li{position:relative}
+.lpg .fx-jr li>i{z-index:2;border:0!important;width:66px!important;height:66px!important;
+  background:radial-gradient(circle at 35% 28%,#2B6FB3 0%,#123E6E 48%,#0A2546 100%)!important;
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.35),
+    0 0 0 2px #3FE0F0,
+    0 1px 0 2px #2AB7CC,0 2px 0 2px #2299AD,0 3px 0 2px #1B7E90,0 4px 0 2px #166A7A,0 5px 0 2px #115665,0 6px 0 2px #0D4552,
+    0 16px 18px -6px rgba(0,0,0,.55)!important;
+  transform:rotateX(14deg);transform-style:preserve-3d;
+  transition:transform .55s cubic-bezier(.2,.9,.25,1.25),box-shadow .45s}
+.lpg .fx-jr li>i svg{filter:drop-shadow(0 2px 0 rgba(0,0,0,.4));transition:transform .55s cubic-bezier(.2,.9,.25,1.25)}
+.lpg .fx-jr li>i em{z-index:2;background:#2FCB8A!important;color:#06281B!important;box-shadow:0 2px 0 #1A8A5B}
+/* الخطوة الحالية ترتفع وتلمع حلقتها ذهبيًا */
+.lpg .fx-jr li.fx-on>i{transform:rotateX(0) translateY(-9px) scale(1.06);
+  box-shadow:inset 0 2px 1px rgba(255,255,255,.32),inset 0 -3px 6px rgba(0,0,0,.3),
+    0 0 0 2px #FFCF6E,
+    0 1px 0 2px #E9B04E,0 2px 0 2px #D49A3A,0 3px 0 2px #BC842C,0 4px 0 2px #A26F22,0 5px 0 2px #885B1A,0 6px 0 2px #6E4814,
+    0 26px 26px -8px rgba(0,0,0,.6),0 0 26px 2px rgba(255,207,110,.35)!important}
+.lpg .fx-jr li.fx-on>i svg{transform:translateY(-1px) scale(1.05)}
+.lpg .fx-jr li.fx-done>i{box-shadow:inset 0 2px 1px rgba(255,255,255,.28),inset 0 -3px 6px rgba(0,0,0,.35),
+    0 0 0 2px #FFCF6E,
+    0 1px 0 2px #E9B04E,0 2px 0 2px #D49A3A,0 3px 0 2px #BC842C,0 4px 0 2px #A26F22,0 5px 0 2px #885B1A,0 6px 0 2px #6E4814,
+    0 16px 18px -6px rgba(0,0,0,.55)!important}
+.lpg .fx-jr li>span{transition:color .4s}
+.lpg .fx-jr li.fx-on>span{color:#FFD98A!important}
+/* المسار بين العملات — يظهر فقط حين تكون الخطوات في صف واحد */
+.lpg .fx-jr.fx-row li:not(:last-child)::after{content:"";position:absolute;top:31px;inset-inline-start:50%;width:var(--fx-step,100%);height:6px;z-index:0;
+  border-radius:3px;background:linear-gradient(180deg,#0B2C4D,#071B33);box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 1px 0 rgba(120,200,255,.12)}
+.lpg .fx-jr.fx-row li:not(:last-child)::before{content:"";position:absolute;top:32px;inset-inline-start:50%;width:var(--fx-step,100%);height:4px;z-index:1;
+  border-radius:2px;background:linear-gradient(to left,#FFE29A,#E9A93A);transform:scaleX(0);
+  transform-origin:right;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.lpg .fx-jr.fx-row li.fx-done:not(:last-child)::before{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){
+  .lpg .fx-jr li:hover>i{transform:rotateX(0) translateY(-6px) rotateY(-14deg)}
+}
+.lpg .fx-jr.fx-still li>i{transform:none}
+
 @media (prefers-reduced-motion:reduce){
+  .lpg .fx-jr li>i,.lpg .fx-jr li>i svg,.lpg .fx-jr li::before{transition:none}
   .lpg .fx-globe-wrap{transition:none;transform:none}
   .lpg .fx-tilt{transition:none}
 }

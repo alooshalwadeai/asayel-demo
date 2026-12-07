@@ -295,6 +295,46 @@
     return { stop: function () { alive = false; if (ro) ro.disconnect(); } };
   }
 
+  /* ---------------------------------------------------------------- journey
+   * «رحلة طلبك»: كل خطوة عملة بارزة، ومسار يتعبّأ بالذهبي خطوة خطوة.
+   * أرقام الخطوات تُحذف من النص («1. اختيار العاملة» ← «اختيار العاملة») بطلب علي؛
+   * الترتيب يبقى معروفًا لقارئ الشاشة لأن القائمة <ol>. */
+  function journey(box) {
+    if (!box || box.__fx) return; box.__fx = 1;
+    var ol = box.querySelector('ol'); if (!ol) return;
+    var items = [].slice.call(ol.children);
+    box.classList.add('fx-jr');
+    items.forEach(function (li) {
+      var sp = li.querySelector('span');
+      var m = sp && /^\s*\d+\s*[.\-–]\s*/.exec(sp.textContent);
+      if (m) sp.textContent = sp.textContent.slice(m[0].length);
+    });
+    function layout() {
+      var row = items.length > 1 && items.every(function (li) { return li.offsetTop === items[0].offsetTop; });
+      box.classList.toggle('fx-row', row);
+      if (row) {
+        var a = items[0].getBoundingClientRect(), b = items[1].getBoundingClientRect();
+        ol.style.setProperty('--fx-step', Math.abs(a.left - b.left).toFixed(1) + 'px');
+      }
+    }
+    layout();
+    if ('ResizeObserver' in window) new ResizeObserver(layout).observe(ol); else window.addEventListener('resize', layout);
+    if (RM) { box.classList.add('fx-still'); return; }
+    var cur = -1, timer = 0, seen = false;
+    function step() {
+      cur = cur >= items.length - 1 ? -1 : cur + 1;
+      items.forEach(function (li, k) { li.classList.toggle('fx-on', k === cur); li.classList.toggle('fx-done', k < cur); });
+      timer = setTimeout(step, cur === items.length - 1 ? 2600 : cur === -1 ? 500 : 1050);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        seen = es[0].isIntersecting;
+        if (seen && !timer) step();
+        else if (!seen && timer) { clearTimeout(timer); timer = 0; }
+      }, { threshold: .35 }).observe(box);
+    } else step();
+  }
+
   /* ---------------------------------------------------------------- wire-up */
   var G = null;
   function enhance() {
@@ -312,6 +352,7 @@
       if (G) G.stop();
       G = Globe(host, names);
     }
+    journey(lpg.querySelector('.z9tr'));
     iconize(lpg);
     [].forEach.call(lpg.querySelectorAll('.lsv'), tilt);
   }
