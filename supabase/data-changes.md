@@ -35,3 +35,6 @@
 - أُوقف (pause) مشروع Supabase `asayel-saas-staging` (`injumfjfjchpshtuepqe`). الحذف النهائي من لوحة Supabase بيد علي.
 - مشروعا Vercel `asayel-saas-preview` (نسخة المكاتب) و`asayel-mansoura` (برنامج الإيجار القديم) يُحذفان من لوحة Vercel بيد علي.
 - الفرعان `deploy/saas` و`claude/saas-stage1` باقيان في المستودع ولا يُنشران بعد حذف مشروع Vercel.
+
+## 07/12/2026 — تصحيح تسمية الجنسيات الموقوفة (بطلب علي)
+- `site_settings` المفتاح `rec_prices`: تسمية كينيا وأوغندا من «موقف من الدوله» إلى «موقوف من الدولة». لم يتغير أي سعر أو جنسية أخرى.
