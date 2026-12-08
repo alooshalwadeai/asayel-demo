@@ -2,11 +2,14 @@
 
 - مشروع Vercel مستقل: `asail-almansora` (فريق team_W8Vwa4UcMeaZh7xTIWT0gPG1)، يُنشر بنفس ملفات asayel-demo لكن بملف `trial/p.js` مكان `p.js`.
 - `trial/p.js` = نفس `p.js` + `window.XP_TRIAL=1` + تحميل z23 (وضع التجربة: الاستقدام فقط، رقم واتساب 0597841939، إخفاء الصفحات ذات البيانات الوهمية، شريط «نسخة تجريبية حتى 01/12/2026»، وإيقاف صفحات العملاء بعد التاريخ).
-- الرابط القديم `asayel-demo.vercel.app` رجع كما كان (بدون z23)، والرابطان يستخدمان نفس قاعدة Supabase.
+- الرابط القديم `asayel-demo.vercel.app` رجع كما كان (بدون z23).
+- **من 08/12/2026 الموقع التجريبي له قاعدة بيانات مستقلة:** مشروع Supabase `asayel-saas-staging` (injumfjfjchpshtuepqe). الملف `trial/db.js` يحوّل كل اتصال بالقاعدة الأساسية إلى قاعدة التجربة، فلا يلمس التجريبي بيانات الأساسي. نُسخت إليها التركيبة كاملة والبيانات (الموظفون بنفس كلمات المرور، والعملاء، والطلبات) يوم 08/12/2026. الملفات المرفقة القديمة (الصور والمستندات) لم تُنسخ.
+- **أي تعديل على قاعدة البيانات الأساسية يُطبَّق أيضًا على قاعدة التجربة** حتى تبقيان متطابقتين.
+- مدة التجربة حتى 10/01/2027 (في `z23.js`).
 - مشروع `asayel-mansoura` أُنشئ بالخطأ قبل اختيار الاسم وهو موقوف (paused).
 - تذكير انتهاء التجربة مجدول يوم 29/11/2026.
 - **طريقة النشر (من 17/11/2026):** فرع `deploy/trial` = `main` مع `trial/p.js` مكان `p.js`، ويُنشر منه مشروع asail-almansora (gitSource). النشر السابق بالملفات كان ناقصًا (r.js وbooking-*.js وindex.html قديم)، فظهرت صفحة دخول العملاء القديمة (زر نفاذ، ألوان مختلفة، و«تسجيل جديد» لا يعمل).
-- عند أي تحديث: `git checkout -B deploy/trial origin/main && cp trial/p.js p.js && git commit -am ... && git push -f origin deploy/trial` ثم نشر asail-almansora من هذا الفرع.
+- عند أي تحديث: `git checkout -B deploy/trial origin/main && python tools/make-trial.py && git commit -am ... && git push -f origin deploy/trial` ثم نشر asail-almansora من هذا الفرع. (`make-trial.py` يضع trial/p.js مكان p.js ويضيف trial/db.js إلى index.html.)
 
 ## تسريع الفتح (حزمة الملفات)
 كل الملفات المذكورة في `p.js` و`trial/p.js` مجمّعة في ملف واحد `pb.<hash>.js` يُقرأ بطلب واحد ويُحفظ في المتصفح.

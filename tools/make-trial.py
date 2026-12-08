@@ -1,0 +1,17 @@
+# تجهيز ملفات الموقع التجريبي (asail-almansora) داخل فرع deploy/trial:
+#   1) trial/p.js يحل محل p.js (وضع التجربة + z23)
+#   2) إضافة trial/db.js بعد مكتبة Supabase في index.html: يحوّل الاتصال إلى قاعدة التجربة المستقلة
+# الاستخدام: git checkout -B deploy/trial main && python tools/make-trial.py && git commit -am "نسخة الموقع التجريبي"
+import io, shutil, re, sys
+
+shutil.copyfile('trial/p.js', 'p.js')
+p = 'index.html'
+s = io.open(p, encoding='utf-8').read()
+tag = '<script src="/trial/db.js?v=1"></script>'
+if tag not in s:
+    m = re.search(r'<script src="https://cdn\.jsdelivr\.net/npm/@supabase/supabase-js[^>]*></script>', s)
+    if not m:
+        sys.exit('لم أجد سطر مكتبة Supabase في index.html')
+    s = s[:m.end()] + '\n' + tag + s[m.end():]
+    io.open(p, 'w', encoding='utf-8', newline='').write(s)
+print('تم تجهيز الموقع التجريبي')
