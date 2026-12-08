@@ -188,7 +188,7 @@
   /* ---------- admin page: طلبات العملاء الخاصة ---------- */
   var RQ = null, RQF = 'all', RQERR = '';
   function isStaff() { var ok = false; try { ok = sessionStorage.getItem('asayel-ok') === '1'; } catch (e) { } return ok && !!token(); }
-  function isMgr() { var u = U(); return u.me && u.me() === 'المدير'; }
+  function isMgr() { var u = U(); return (u.me && u.me() === 'المدير') || !!(window.XP_CAN && window.XP_CAN('set_policy')); }
   function pageReqs() {
     var u = U();
     if (!isStaff()) return (u.head ? u.head('طلبات العملاء الخاصة', '') : '<h1>طلبات العملاء الخاصة</h1>') + '<div class="rnote">🔒 هذه الصفحة للموظفين · <a href="#/StaffLogin">سجّل الدخول</a></div>';
