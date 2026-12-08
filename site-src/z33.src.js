@@ -34,7 +34,7 @@
     if (s === 6 && o.flight_date) return '✈ حجز الطيران: <b>' + esc(day(o.flight_date)) + '</b>' + (o.flight_city ? ' · مطار <b>' + esc(o.flight_city) + '</b>' : '');
     if (s === 7) return '🧳 العاملة في طريقها إليك · سنتواصل معك لموعد الاستلام';
     if (s === 8) return '🏢 وصلت العاملة' + (o.receipt_method ? ' · الاستلام <b>' + esc(RM[o.receipt_method] || o.receipt_method) + '</b>' : '') + ' · سنتواصل معك لموعد الاستلام';
-    if (s === 9) return '✅ تم تسليم العاملة' + (o.stage_at ? ' بتاريخ <b>' + esc(day(o.stage_at)) + '</b>' : '');
+    if (s === 9) return '✅ تم تسليم العاملة';
     if (s === 5) return '📄 جاري إصدار تصريح السفر · بعده حجز الطيران';
     if (s === 4) return '🛂 تم التفييز' + (o.stamp_date ? ' بتاريخ <b>' + esc(day(o.stamp_date)) + '</b>' : '') + ' · الخطوة التالية تصريح السفر';
     if (s === 3) return '🩺 العاملة في مرحلة الفحص الطبي · الخطوة التالية التفييز';
