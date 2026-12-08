@@ -15,6 +15,13 @@
     var x = new Date(String(d).slice(0, 10) + 'T12:00:00');
     return isNaN(x) ? d : x.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
+  /* تاريخ بداية عمل العاملة (= يوم وصولها) يظهر من المرحلة 7 ولمدة سنتين (مدة العقد) */
+  function dmy(d) { var m = String(d || '').match(/^(\d{4})-(\d{2})-(\d{2})/); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; }
+  function startDate(o) {
+    var d = +o.stage >= 7 ? (o.arrival_date || '') : ''; if (!d) return '';
+    var end = new Date(String(d).slice(0, 10) + 'T00:00:00'); end.setFullYear(end.getFullYear() + 2);
+    return Date.now() < end.getTime() ? d : '';
+  }
   function first(n) {
     if (window.XP_GREET) return window.XP_GREET(n);
     var w = String(n || '').trim().split(/\s+/).filter(Boolean);
@@ -25,7 +32,7 @@
   function detail(o) {
     var s = +o.stage;
     if (s === 6 && o.flight_date) return '✈ حجز الطيران: <b>' + esc(day(o.flight_date)) + '</b>' + (o.flight_city ? ' · مطار <b>' + esc(o.flight_city) + '</b>' : '');
-    if (s === 7) return '🛬 وصلت العاملة المطار' + (o.arrival_date ? ' بتاريخ <b>' + esc(day(o.arrival_date)) + '</b>' : '') + (o.flight_city ? ' · مطار <b>' + esc(o.flight_city) + '</b>' : '');
+    if (s === 7) return '🧳 العاملة في طريقها إليك · سنتواصل معك لموعد الاستلام';
     if (s === 8) return '🏢 وصلت العاملة' + (o.receipt_method ? ' · الاستلام <b>' + esc(RM[o.receipt_method] || o.receipt_method) + '</b>' : '') + ' · سنتواصل معك لموعد الاستلام';
     if (s === 9) return '✅ تم تسليم العاملة' + (o.stage_at ? ' بتاريخ <b>' + esc(day(o.stage_at)) + '</b>' : '');
     if (s === 5) return '📄 جاري إصدار تصريح السفر · بعده حجز الطيران';
@@ -42,8 +49,9 @@
     return '<article class="z33c"><p class="z33k">مرحلة عاملتك <b>' + esc(o.worker) + '</b> <small>' + esc(o.nat || '') + ' · طلب #' + esc(o.ref) + '</small></p>' +
       '<h3 class="z33s">' + esc(o.stage_name || ST[s]) + '</h3>' +
       '<p class="z33d">' + detail(o) + '</p>' +
+      (startDate(o) ? '<p class="z33w">📅 تاريخ بداية عمل العاملة <b>' + esc(o.worker) + '</b> <span dir="ltr">' + dmy(startDate(o)) + '</span></p>' : '') +
       '<ol class="z33p">' + steps + '</ol>' +
-      ((o.visa || o.musaned_no) ? '<p class="z33m">' + (o.visa ? 'التأشيرة <b dir="ltr">' + esc(o.visa) + '</b>' : '') + (o.musaned_no ? ' · عقد مساند <b dir="ltr">' + esc(o.musaned_no) + '</b>' : '') + '</p>' : '') +
+      ((o.visa || o.musaned_no || o.ins_name) ? '<p class="z33m">' + (o.visa ? 'التأشيرة <b dir="ltr">' + esc(o.visa) + '</b>' : '') + (o.musaned_no ? ' · عقد مساند <b dir="ltr">' + esc(o.musaned_no) + '</b>' : '') + (o.ins_name ? ' · شركة التأمين <b>' + esc(o.ins_name) + '</b>' : '') + '</p>' : '') +
       '</article>';
   }
 
@@ -73,7 +81,7 @@
       m.querySelectorAll('.rcd.rnarrow').forEach(function (x) { if (/لا يوجد حجز/.test(x.textContent)) x.style.display = 'none'; });
     } else {
       el.innerHTML = d.orders.map(function (o) {
-        return '<a class="z33b" href="#/RecMy"><span>مرحلة عاملتك <b>' + esc(o.worker) + '</b></span><strong>' + esc(o.stage_name || ST[+o.stage]) + '</strong><em>التفاصيل ←</em></a>';
+        return '<a class="z33b" href="#/RecMy"><span>مرحلة عاملتك <b>' + esc(o.worker) + '</b></span><strong>' + esc(o.stage_name || ST[+o.stage]) + '</strong>' + (startDate(o) ? '<span class="z33bw">📅 بداية عملها <b dir="ltr">' + dmy(startDate(o)) + '</b></span>' : '') + '<em>التفاصيل ←</em></a>';
       }).join('');
     }
     var tb = m.querySelector('.rtop, header, nav');
@@ -92,6 +100,8 @@
     '.z33p{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}' +
     '.z33p li{font-size:13px;padding:5px 10px;border-radius:999px;background:#ffffff12;color:#9fb3d9}' +
     '.z33p li.d{background:#1f7a4a33;color:#8ee0b0}.z33p li.n{background:#5fd38a;color:#06210f;font-weight:800}' +
+    '.z33w{font-size:22px;margin:0 0 14px;padding:12px 16px;border-radius:12px;background:#ffd36a1f;border:1px solid #ffd36a66;color:#fff}.z33w b{color:#ffd36a}.z33w span{font-weight:800;color:#fff;margin-inline-start:6px}' +
+    '.z33bw{font-size:15px;color:#e8eefb}.z33bw b{color:#ffd36a}' +
     '.z33m{margin:12px 0 0;font-size:14px;color:#9fb3d9}.z33m b{color:#e8eefb}' +
     '.z33b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:linear-gradient(160deg,#16305c,#0f2142);border:1.5px solid #2f6fd6;border-radius:16px;padding:16px 20px;color:#e8eefb;text-decoration:none;font-size:18px}' +
     '.z33b b{color:#ffd36a}.z33b strong{font-size:26px;color:#5fd38a}.z33b em{font-style:normal;color:#7fb2ff;margin-inline-start:auto}' +
