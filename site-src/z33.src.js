@@ -43,15 +43,29 @@
     return '⏳ الطلب محجوز وبانتظار السداد';
   }
 
-  function card(o) {
-    var s = Math.max(0, Math.min(9, +o.stage || 0));
+  /* عميل له أكثر من عاملة (ولو على أكثر من جوال مربوط بحسابه): رقم لكل عاملة + بطاقات مختصرة أعلى الصفحة */
+  var AR = '٠١٢٣٤٥٦٧٨٩';
+  function ar(n) { return String(n).replace(/\d/g, function (c) { return AR[c]; }); }
+  function multiPh(d) { var p = {}; d.orders.forEach(function (o) { if (o.phone) p[o.phone] = 1; }); return Object.keys(p).length > 1; }
+  function summary(d) {
+    return '<div class="z33sum">' + d.orders.map(function (o, i) {
+      var s = Math.max(0, Math.min(9, +o.stage || 0));
+      return '<a class="z33ch" href="#/RecMy" data-z33go="z33w' + i + '"><span>العاملة ' + ar(i + 1) + ' · طلب #' + esc(o.ref) + '</span><b>' + esc(o.worker) + '</b>' +
+        '<strong>' + esc(o.stage_name || ST[s]) + '</strong><span class="z33bar" role="img" aria-label="المرحلة ' + ar(s + 1) + ' من ١٠"><i style="width:' + ((s + 1) * 10) + '%"></i></span>' +
+        '<small>المرحلة ' + ar(s + 1) + ' من ١٠</small></a>';
+    }).join('') + '</div>';
+  }
+
+  function card(o, i, all) {
+    var s = Math.max(0, Math.min(9, +o.stage || 0)), many = all && all.orders.length > 1;
     var steps = ST.map(function (n, i) { return '<li class="' + (i < s ? 'd' : i === s ? 'n' : '') + '">' + (i < s ? '✓ ' : '') + esc(n) + '</li>'; }).join('');
-    return '<article class="z33c"><p class="z33k">مرحلة عاملتك <b>' + esc(o.worker) + '</b> <small>' + esc(o.nat || '') + ' · طلب #' + esc(o.ref) + '</small></p>' +
+    var showPh = all && o.phone && multiPh(all);
+    return '<article class="z33c"' + (many ? ' id="z33w' + i + '"' : '') + '><p class="z33k">' + (many ? '<span class="z33n">العاملة ' + ar(i + 1) + '</span>' : '') + 'مرحلة عاملتك <b>' + esc(o.worker) + '</b> <small>' + esc(o.nat || '') + ' · طلب #' + esc(o.ref) + '</small></p>' +
       '<h3 class="z33s">' + esc(o.stage_name || ST[s]) + '</h3>' +
       '<p class="z33d">' + detail(o) + '</p>' +
       (startDate(o) ? '<p class="z33w">📅 تاريخ بداية عمل العاملة <b>' + esc(o.worker) + '</b> <span dir="ltr">' + dmy(startDate(o)) + '</span></p>' : '') +
       '<ol class="z33p">' + steps + '</ol>' +
-      ((o.visa || o.musaned_no || o.ins_name) ? '<p class="z33m">' + (o.visa ? 'التأشيرة <b dir="ltr">' + esc(o.visa) + '</b>' : '') + (o.musaned_no ? ' · عقد مساند <b dir="ltr">' + esc(o.musaned_no) + '</b>' : '') + (o.ins_name ? ' · شركة التأمين <b>' + esc(o.ins_name) + '</b>' : '') + '</p>' : '') +
+      ((o.visa || o.musaned_no || o.ins_name || showPh) ? '<p class="z33m">' + [o.visa ? 'التأشيرة <b dir="ltr">' + esc(o.visa) + '</b>' : '', o.musaned_no ? 'عقد مساند <b dir="ltr">' + esc(o.musaned_no) + '</b>' : '', o.ins_name ? 'شركة التأمين <b>' + esc(o.ins_name) + '</b>' : '', showPh ? 'مسجّل على الجوال <b dir="ltr">' + esc(o.phone) + '</b>' : ''].filter(Boolean).join(' · ') + '</p>' : '') +
       '</article>';
   }
 
@@ -96,6 +110,8 @@
   }
   document.addEventListener('click', function (e) {
     var t = e.target;
+    var go = t.closest && t.closest('[data-z33go]');
+    if (go) { e.preventDefault(); var w = document.getElementById(go.dataset.z33go); if (w) { w.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); w.setAttribute('tabindex', '-1'); w.focus({ preventScroll: true }); } return; }
     if (t.closest && t.closest('.z33nw')) { e.preventDefault(); e.stopImmediatePropagation(); return newDialog(); }
     if (t.closest && t.closest('[data-z33endnew]')) { e.preventDefault(); setNew(''); S.at = 0; paint(true); return; }
     if (t.closest && (t.closest('[data-z33close]') || t.id === 'z33dlg')) { var d = document.getElementById('z33dlg'); d && d.remove(); }
@@ -163,7 +179,10 @@
     var d = S.data, el = document.createElement('section');
     el.className = 'z33my'; el.dataset.r = r;
     if (r === 'RecMy') {
-      el.innerHTML = '<h2 class="z33h">مرحبًا ' + esc(first(d.name)) + ' 👋</h2>' + d.orders.map(card).join('');
+      var n = d.orders.length;
+      el.innerHTML = '<h2 class="z33h">مرحبًا ' + esc(first(d.name)) + ' 👋</h2>' +
+        (n > 1 ? '<p class="z33sub">لديك <b>' + (n === 2 ? 'عاملتان' : ar(n) + ' عاملات') + '</b> · اضغط على أي عاملة لتنزل إلى تفاصيلها</p>' + summary(d) : '') +
+        d.orders.map(function (o, i) { return card(o, i, d); }).join('');
       m.querySelectorAll('.rcd.rnarrow').forEach(function (x) { if (/لا يوجد حجز/.test(x.textContent)) x.style.display = 'none'; });
     } else {
       el.innerHTML = d.orders.map(function (o) {
@@ -205,6 +224,13 @@
     '.z33m{margin:12px 0 0;font-size:14px;color:#9fb3d9}.z33m b{color:#e8eefb}' +
     '.z33b{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:linear-gradient(160deg,#16305c,#0f2142);border:1.5px solid #2f6fd6;border-radius:16px;padding:16px 20px;color:#e8eefb;text-decoration:none;font-size:18px}' +
     '.z33b b{color:#ffd36a}.z33b strong{font-size:26px;color:#5fd38a}.z33b em{font-style:normal;color:#7fb2ff;margin-inline-start:auto}' +
+    '.z33my .z33sub b{color:#fff}.z33sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}' +
+    '.z33ch{display:flex;flex-direction:column;gap:6px;padding:14px 18px;border-radius:14px;background:linear-gradient(160deg,#16305c,#0f2142);border:1.5px solid #2f6fd6;color:#e8eefb;text-decoration:none}' +
+    '.z33ch:hover,.z33ch:focus-visible{border-color:#5fd38a;box-shadow:0 0 0 2px #5fd38a55;outline:none}' +
+    '.z33ch span{font-size:14px;color:#9fb3d9}.z33ch b{font-size:19px;color:#ffd36a}.z33ch strong{font-size:20px;color:#5fd38a}.z33ch small{font-size:13px;color:#9fb3d9}' +
+    '.z33bar{display:block;height:8px;border-radius:99px;background:#ffffff14;overflow:hidden}.z33bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(270deg,#2f6fd6,#5fd38a)}' +
+    '.z33n{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:#ffd36a26;color:#ffd36a;margin-inline-end:8px;vertical-align:middle}' +
+    '.z33c{scroll-margin-top:90px}' +
     '@media(max-width:640px){.z33h{font-size:28px}.z33s{font-size:32px}.z33k{font-size:18px}.z33k b{font-size:20px}.z33d{font-size:17px}.z33c{padding:18px}}';
   (document.head || document.documentElement).appendChild(css);
 

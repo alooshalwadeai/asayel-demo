@@ -67,6 +67,57 @@
     (dl.querySelector('#crxrs') || go).focus();
   }
 
+  /* ---------- ربط جوال إضافي: عميل له عقود على أكثر من جوال يرى كل عاملاته في «طلبي» ---------- */
+  function askLink(ph, extra, unlink) {
+    var c = find(ph); if (!c) return;
+    var t = unlink ? 'فك ربط الجوال' : 'ربط جوال إضافي', b = unlink ? 'فك الربط' : 'ربط';
+    var dsc = unlink
+      ? 'تختفي من حساب العميل طلبات الاستقدام المسجّلة على الجوال <b dir="ltr">' + esc(extra) + '</b>. الطلبات نفسها لا تتغير.'
+      : 'تظهر للعميل في صفحة «طلبي» كل طلبات الاستقدام المسجّلة على هذا الجوال، مع طلبات جواله الأساسي. تأكد أن الجوال يخص نفس العميل.';
+    var dl = document.createElement('div'); dl.className = 'crx-dlg'; dl.setAttribute('role', 'dialog'); dl.setAttribute('aria-modal', 'true'); dl.setAttribute('aria-labelledby', 'crxdt');
+    dl.innerHTML = '<div class="crx-box"><h2 id="crxdt">' + t + '</h2><p class="crx-who"><b>' + esc(c.name) + '</b> · <span dir="ltr">' + esc(c.ph) + '</span></p><p>' + dsc + '</p>' +
+      (unlink ? '' : '<label class="crx-lbl">الجوال الإضافي<input id="crxph" inputmode="numeric" dir="ltr" maxlength="14" placeholder="05xxxxxxxx" value="' + esc(extra || '') + '"></label>') +
+      '<p class="crx-err" id="crxer" hidden></p><div class="crx-btns"><button type="button" class="xbt crx-go ' + (unlink ? 'red' : 'blue') + '" id="crxgo">' + b + '</button><button type="button" class="xbt ghost" id="crxno">إلغاء</button></div></div>';
+    document.body.appendChild(dl);
+    var prev = document.activeElement;
+    function close() { dl.remove(); document.removeEventListener('keydown', key); if (prev && prev.focus) prev.focus(); }
+    function key(e) { if (e.key === 'Escape') close(); }
+    document.addEventListener('keydown', key);
+    dl.addEventListener('click', function (e) { if (e.target === dl) close(); });
+    dl.querySelector('#crxno').onclick = close;
+    var go = dl.querySelector('#crxgo'), inp = dl.querySelector('#crxph');
+    function run() {
+      var er = dl.querySelector('#crxer'), x = unlink ? extra : (inp ? inp.value : '');
+      go.disabled = true; go.textContent = 'جارٍ التنفيذ…';
+      client().rpc('staff_cust_link', { p_ph: ph, p_extra: x, p_action: unlink ? 'unlink' : 'link' }).then(function (r) {
+        if (r.error) { er.textContent = errText(r.error); er.hidden = false; go.disabled = false; go.textContent = b; return; }
+        close(); toast(unlink ? 'تم فك ربط الجوال' : 'تم ربط الجوال · تظهر طلباته للعميل في «طلبي»'); S.at = 0; load();
+      }, function () { er.textContent = 'تعذّر الاتصال · حاول مرة ثانية'; er.hidden = false; go.disabled = false; go.textContent = b; });
+    }
+    go.onclick = run;
+    if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
+    (inp || go).focus();
+  }
+  function phones(c) {
+    var L = c.linked || [];
+    return d(c.ph) + L.map(function (p) {
+      return '<span class="crx-lk" title="جوال مربوط بالحساب"><span dir="ltr">' + esc(p) + '</span>' +
+        (S.can ? '<button type="button" class="crx-x" data-crunlink="' + esc(p) + '" data-ph="' + esc(c.ph) + '" aria-label="فك ربط الجوال ' + esc(p) + '">×</button>' : '') + '</span>';
+    }).join('');
+  }
+  function suggestBox(R) {
+    var L = [];
+    R.forEach(function (c) { (c.suggest || []).forEach(function (s) { L.push({ c: c, s: s }); }); });
+    if (!L.length) return '';
+    return '<section class="crx-sg" aria-label="اقتراحات ربط"><h2>اقتراحات ربط <b>' + L.length + '</b></h2>' +
+      '<p>عملاء لهم طلبات استقدام على جوال آخر بنفس الاسم الكامل. راجع أن الجوال يخص نفس العميل قبل الربط، فالنظام لا يربط بنفسه.</p><ul>' +
+      L.map(function (x) {
+        return '<li><span><b>' + esc(x.c.name) + '</b> · حسابه <span dir="ltr">' + esc(x.c.ph) + '</span></span>' +
+          '<span>طلبات على الجوال <b dir="ltr">' + esc(x.s.ph) + '</b>: ' + (x.s.refs || []).map(function (r, i) { return '#' + esc(r) + ' ' + esc((x.s.workers || [])[i] || ''); }).join(' · ') + '</span>' +
+          (S.can ? '<button type="button" class="crx-ab blue" data-crlink="' + esc(x.s.ph) + '" data-ph="' + esc(x.c.ph) + '">ربط بالحساب</button>' : '') + '</li>';
+      }).join('') + '</ul></section>';
+  }
+
   function tag(c) { return '|' + (c.orders > 0 ? 'o' : 'n') + '|' + (c.legacy ? 'l' : 's') + '|' + (c.wa ? 'w' : '') + '|'; }
   function chip(v, l, n, on) { return '<button type="button" class="xfc' + (on ? ' on' : '') + '" data-chip="' + TID + '" data-v="' + v + '">' + l + ' <b>' + n + '</b></button>'; }
   function kpi(l, v, s, tone) { return '<div class="xkc' + (tone ? ' k-' + tone : '') + '"><span>' + l + '</span><strong class="v">' + v + '</strong><small>' + s + '</small></div>'; }
@@ -118,12 +169,12 @@
 
     var tb = '<tbody>' + R.map(function (c, i) {
       var ord = c.orders > 0 ? '<b>' + c.orders + '</b>' + (c.last_ref ? ' <small class="crx-ref" dir="ltr">' + esc(c.last_ref) + '</small>' : '') : '<span class="crx-mut">—</span>';
-      var td = [i + 1, esc(c.name || '—'), d(c.ph), d(c.nid)];
+      var td = [i + 1, esc(c.name || '—'), phones(c), d(c.nid)];
       var b = '';
       if (V === 'act') {
         td = td.concat([d(c.dob), d(c.at), c.legacy ? '<span class="crx-tag old">طلبات قديمة</span>' : '<span class="crx-tag new">الموقع</span>', ord,
           c.last_stage ? esc(c.last_stage) : '<span class="crx-mut">—</span>', c.wa ? 'نعم' : 'لا']);
-        b = abtn('block', c.ph, 'warn') + abtn('delete', c.ph, 'red');
+        b = '<button type="button" class="crx-ab blue" data-crlink="" data-ph="' + esc(c.ph) + '">ربط جوال</button>' + abtn('block', c.ph, 'warn') + abtn('delete', c.ph, 'red');
       } else if (V === 'blk') {
         td = td.concat([ord, d(c.blocked_at), c.blocked_reason ? esc(c.blocked_reason) : '<span class="crx-mut">—</span>', esc(c.blocked_by || '—')]);
         b = abtn('unblock', c.ph, 'blue') + abtn('delete', c.ph, 'red');
@@ -138,7 +189,7 @@
     var empty = V === 'blk' ? 'لا يوجد عملاء محظورون' : V === 'del' ? 'لا يوجد عملاء محذوفون' : 'لا يوجد عملاء';
     var table = n ? '<div class="xtw"><table class="xt" id="' + TID + '" data-title="سجل العملاء · ' + (V === 'blk' ? 'المحظورون' : V === 'del' ? 'المحذوفون' : 'النشطون') + '">' + th + tb + '</table><p class="xempty" hidden>لا توجد نتائج مطابقة</p></div>'
       : '<section class="xcd crx-msg"><p>' + empty + '</p></section>';
-    return tabs + k + chips + (n ? tools : '') + table;
+    return tabs + k + (V === 'act' ? suggestBox(R) : '') + chips + (n ? tools : '') + table;
   }
 
   function paint(force) {
@@ -160,6 +211,10 @@
       if (v) { if (S.view !== v.dataset.crview) { S.view = v.dataset.crview; paint(true); var t = main() && main().querySelector('[data-crview="' + S.view + '"]'); if (t) t.focus(); } return; }
       var a = e.target.closest('[data-cract]');
       if (a) { e.preventDefault(); e.stopPropagation(); ask(a.dataset.cract, a.dataset.ph); return; }
+      var lk = e.target.closest('[data-crlink]');
+      if (lk) { e.preventDefault(); e.stopPropagation(); askLink(lk.dataset.ph, lk.dataset.crlink, false); return; }
+      var ul = e.target.closest('[data-crunlink]');
+      if (ul) { e.preventDefault(); e.stopPropagation(); askLink(ul.dataset.ph, ul.dataset.crunlink, true); return; }
       var c = e.target.closest('.xfc[data-chip="' + TID + '"]'); if (!c) return;
       nb.querySelectorAll('.xfc[data-chip="' + TID + '"]').forEach(function (b) { b.classList.toggle('on', b === c); });
       filt(nb);
@@ -204,6 +259,12 @@
     '.crx-box h2{margin:0 0 6px;font-size:20px}.crx-box p{margin:0 0 12px;line-height:1.8;color:#3D4B60}.crx-who{color:#0B1F3A!important}' +
     '.crx-lbl{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px;margin-bottom:12px}.crx-lbl input{height:44px;border:1px solid #C9D3E0;border-radius:10px;padding:0 12px;font:inherit}' +
     '.crx-err{color:#C62828!important;font-weight:700}.crx-btns{display:flex;gap:8px;justify-content:flex-start}.crx-go.red{background:#C62828;color:#fff}.crx-go.blue{background:#1D5FA8;color:#fff}' +
+    '.crx-lk{display:inline-flex;align-items:center;gap:4px;margin-inline-start:6px;padding:1px 4px 1px 8px;border-radius:999px;background:#E6F0FF;color:#1D4F9A;font-size:12px;font-weight:700;white-space:nowrap}' +
+    '.crx-x{border:0;background:transparent;color:#C62828;font:inherit;font-size:15px;line-height:1;padding:0 4px;cursor:pointer;border-radius:999px}.crx-x:hover{background:#FDE7E7}.crx-x:focus-visible{outline:2px solid #3D8BFF}' +
+    '.crx-sg{margin:0 0 14px;padding:14px 16px;border-radius:14px;border:1px solid #F0C36A;background:#FFF8E8;color:#4A3500}' +
+    '.crx-sg h2{margin:0 0 4px;font-size:16px;color:#4A3500}.crx-sg h2 b{display:inline-block;min-width:22px;padding:0 7px;border-radius:999px;background:#F0C36A;color:#4A3500;font-size:12px;text-align:center}' +
+    '.crx-sg p{margin:0 0 10px;font-size:14px}.crx-sg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}' +
+    '.crx-sg li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 12px;border-radius:10px;background:#fff;color:#2B2200;font-size:14px}.crx-sg li .crx-ab{margin-inline-start:auto}' +
     '.crx-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:10000;background:#0E2747;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700}';
   document.head.appendChild(st);
 
