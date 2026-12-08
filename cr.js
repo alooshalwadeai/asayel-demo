@@ -194,7 +194,7 @@
 
   function paint(force) {
     if (route() !== 'Customers' || !staffIn()) return;
-    var m = main(); if (!m) return;
+    var m = main(); if (!m || m.querySelector('.z18lock')) return;
     var box = m.querySelector('.crx');
     if (box && !force) return;
     var q = '', on = '';
