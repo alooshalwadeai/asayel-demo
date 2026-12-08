@@ -58,6 +58,14 @@ function topbar(active) {
   return '<header class="rtop"><div class="rbr">' + U.logo(28) + '<div><b>شركة أصايل المنصورة</b><span>بوابة العملاء · استقدام وإيجار</span></div></div>' +
     (CUST ? '<nav class="rnav"><a href="#/CustHome" class="' + (active === 'home' ? 'on' : '') + '">حسابي</a><a href="#/RecCVs" class="' + (active === 'cv' ? 'on' : '') + '">السير الذاتية</a><a href="#/RecMy" class="' + (active === 'my' ? 'on' : '') + '">طلبي</a><button type="button" class="xbt sm ghost" data-act="rout">خروج</button></nav>' : '') + '</header>';
 }
+/* الاسم الأول + الاسم الأخير، ويُضاف «ال/آل» فقط إذا جاء منفصلًا قبل الاسم الأخير */
+function greetName(n) {
+  var w = String(n || '').trim().split(/\s+/).filter(Boolean);
+  if (w.length < 2) return w[0] || '';
+  var last = w[w.length - 1], prev = w[w.length - 2];
+  return w[0] + (w.length > 2 && /^(ال|آل|أل)$/.test(prev) ? ' ' + prev : '') + ' ' + last;
+}
+window.XP_GREET = greetName;
 function need(fn) { return function () { if (!CUST) { try { history.replaceState(null, '', '#/CustomerLogin'); } catch (e) { } return P.CustomerLogin.r(); } return fn(); }; }
 
 /* ---------- customer pages ---------- */
@@ -75,7 +83,7 @@ P.CustomerLogin = { cust: 1, t: 'دخول العملاء', r: function () {
 P.CustHome = { cust: 1, t: 'حسابي', r: need(function () {
   sweep(); var h = myHold();
   var naf = CUST.naf ? chip('✓ موثّقة عبر نفاذ', 'g') : chip('غير موثّقة بنفاذ', 'a');
-  return topbar('home') + '<h1 class="rh">أهلًا ' + esc(CUST.name.split(' ')[0]) + ' 👋</h1><p class="mut rsub">اختر الخدمة اللي تبيها</p>' +
+  return topbar('home') + '<h1 class="rh">أهلًا ' + esc(greetName(CUST.name)) + ' 👋</h1><p class="mut rsub">اختر الخدمة اللي تبيها</p>' +
     '<section class="rcd racc"><div class="xrow"><b>' + esc(CUST.name) + '</b>' + naf + '</div><div class="raccg"><span>الجوال <b dir="ltr">' + mph(CUST.ph) + '</b></span><span>الهوية <b dir="ltr">' + mid(CUST.nid) + '</b></span><span>التأشيرة <b dir="ltr">' + (CUST.visa ? mid(CUST.visa) : '—') + '</b></span></div></section>' +
     '<div class="rgrid"><section class="rcd rsvc rec"><div class="xrow"><h2>🛂 الاستقدام</h2>' + chip('بدون نفاذ', 'g') + '</div><p class="mut">اختر العاملة من السير الذاتية واحجزها باسمك 72 ساعة للسداد بالتحويل.</p>' +
     (h ? '<div class="rmine">لديك حجز قائم للعاملة <b>' + esc(CANDS[h.ci].n) + '</b> · ' + esc(h.st !== 'musaned' ? 'متبقي ' + remTxt(rem(h)) : STN[h.st]) + '</div><a class="xbt" href="#/RecMy">متابعة طلبي</a>' : '<a class="xbt" href="#/' + 'RecCVs' + '">' + 'تصفح السير الذاتية' + '</a>') + '</section>' +

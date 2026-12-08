@@ -15,7 +15,12 @@
     var x = new Date(String(d).slice(0, 10) + 'T12:00:00');
     return isNaN(x) ? d : x.toLocaleDateString('ar-SA-u-ca-gregory', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
-  function first(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
+  function first(n) {
+    if (window.XP_GREET) return window.XP_GREET(n);
+    var w = String(n || '').trim().split(/\s+/).filter(Boolean);
+    if (w.length < 2) return w[0] || '';
+    return w[0] + (w.length > 2 && /^(ال|آل|أل)$/.test(w[w.length - 2]) ? ' ' + w[w.length - 2] : '') + ' ' + w[w.length - 1];
+  }
 
   function detail(o) {
     var s = +o.stage;
