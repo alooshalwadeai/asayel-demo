@@ -1,0 +1,261 @@
+/* تنسيق صفحة «دخول العملاء» — تنسيق فقط، لا يغيّر أي حقل أو وظيفة.
+   مربوط بالصفحة عبر وجود نموذج التسجيل #rreg داخل الصفحة. */
+
+.xmn:has(#rreg) {
+  --lg-face: linear-gradient(180deg, #123158 0%, #0E2747 60%);
+  --lg-line: rgba(255, 255, 255, .1);
+  --lg-field: #0A2140;
+  --lg-label: #B9CAE0;
+  --lg-blue: #3D8BFF;
+  --lg-gold: #F2B544;
+}
+
+/* العنوان */
+.xmn:has(#rreg) .rh {
+  font-size: clamp(26px, 3.2vw, 34px);
+  margin: 26px 0 4px;
+  letter-spacing: 0;
+}
+.xmn:has(#rreg) .rsub {
+  margin: 0 0 22px;
+  color: #9FB3CC;
+  font-size: 15px;
+}
+
+/* العمودان: الدخول أضيق، التسجيل أعرض */
+.xmn:has(#rreg) .rgrid {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 22px;
+  align-items: start;
+}
+
+/* البطاقات */
+.xmn:has(#rreg) .rgrid > .rcd {
+  position: relative;
+  background: var(--lg-face);
+  border: 1px solid var(--lg-line);
+  border-radius: 20px;
+  padding: 26px 26px 24px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 18px 40px -24px rgba(0, 0, 0, .7);
+  overflow: hidden;
+}
+
+/* بطاقة الدخول تبقى ظاهرة أثناء النزول في نموذج التسجيل */
+@media (min-width: 761px) {
+  .xmn:has(#rreg) .rgrid > .rcd:has(#rlogin):not(:has(details[open])) { position: sticky; top: 16px; }
+}
+
+/* رأس البطاقة: أيقونة + عنوان + وصف */
+.xmn:has(#rreg) .rgrid > .rcd > h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 22px;
+}
+.xmn:has(#rreg) .rgrid > .rcd > h2::before {
+  content: "";
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(61, 139, 255, .16) center / 22px no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237CB2FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 1px rgba(61, 139, 255, .3) inset;
+}
+.xmn:has(#rreg) .rgrid > .rcd:has(#rreg) > h2::before {
+  background-color: rgba(242, 181, 68, .14);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F2B544' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21a7 7 0 0 1 14 0'/%3E%3Cpath d='M19 8v6M16 11h6'/%3E%3C/svg%3E");
+  box-shadow: 0 0 0 1px rgba(242, 181, 68, .3) inset;
+}
+.xmn:has(#rreg) .rgrid > .rcd > h2 + p.mut {
+  margin: 6px 54px 20px 0;
+  font-size: 14px;
+  color: #9FB3CC;
+}
+
+/* الحقول */
+.xmn:has(#rreg) .rform { gap: 16px; }
+.xmn:has(#rreg) .rform label,
+.xmn:has(#rreg) .dobl {
+  color: var(--lg-label);
+  font-size: 14px;
+  font-weight: 600;
+  gap: 7px;
+}
+.xmn:has(#rreg) .rform input:not([type="checkbox"]),
+.xmn:has(#rreg) .rform select {
+  height: 50px;
+  background: var(--lg-field);
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+  font-weight: 500;
+  transition: border-color .15s, box-shadow .15s;
+}
+.xmn:has(#rreg) .rform input::placeholder { color: #6F86A6; }
+.xmn:has(#rreg) .rform input:not([type="checkbox"]):hover,
+.xmn:has(#rreg) .rform select:hover { border-color: rgba(255, 255, 255, .28); }
+.xmn:has(#rreg) .rform input:not([type="checkbox"]):focus,
+.xmn:has(#rreg) .rform select:focus {
+  outline: none;
+  border-color: var(--lg-blue);
+  box-shadow: 0 0 0 3px rgba(61, 139, 255, .25);
+}
+
+/* الأزرار */
+.xmn:has(#rreg) .rform button[type="submit"] {
+  height: 52px;
+  margin-top: 4px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+  background: linear-gradient(180deg, #4C96FF, #2F78E6);
+  box-shadow: 0 4px 0 #1E58B0, 0 10px 22px -10px rgba(61, 139, 255, .8);
+  transition: transform .12s, box-shadow .12s;
+}
+.xmn:has(#rreg) .rform button[type="submit"]:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #1E58B0;
+}
+.xmn:has(#rreg) #rreg button[type="submit"] {
+  color: #1B1405;
+  background: linear-gradient(180deg, #FFCF6E, #F2B544);
+  box-shadow: 0 4px 0 #B98118, 0 10px 22px -10px rgba(242, 181, 68, .8);
+}
+.xmn:has(#rreg) #rreg button[type="submit"]:active { box-shadow: 0 1px 0 #B98118; }
+
+/* نموذج التسجيل: الهوية والجوال جنب بعض */
+.xmn:has(#rreg) #rreg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 14px;
+}
+.xmn:has(#rreg) #rreg > * { grid-column: 1 / -1; }
+.xmn:has(#rreg) #rreg > label:has(#rgi),
+.xmn:has(#rreg) #rreg > label:has(#rgp) { grid-column: auto; }
+
+/* تاريخ الميلاد: العنوان ونوع التاريخ في سطر، والقوائم تحته */
+.xmn:has(#rreg) .dobw {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  row-gap: 8px;
+}
+.xmn:has(#rreg) .dobl { grid-column: 1; }
+.xmn:has(#rreg) .dobt {
+  grid-column: 2;
+  padding: 3px;
+  background: var(--lg-field);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: 10px;
+}
+.xmn:has(#rreg) .dobt button {
+  height: 32px;
+  min-width: 66px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #9FB3CC;
+  font-weight: 700;
+  font-size: 13px;
+}
+.xmn:has(#rreg) .dobt button.on { background: var(--lg-blue); color: #fff; }
+.xmn:has(#rreg) .dobr {
+  grid-column: 1 / -1;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 10px;
+}
+
+/* ملاحظة كلمة المرور تلتصق بحقلها */
+.xmn:has(#rreg) #rreg > p.mut.sm {
+  margin: -8px 0 0;
+  font-size: 12.5px;
+  color: #8AA0BE;
+}
+
+/* موافقة الواتساب: صف واحد مرتب بدل التوسيط */
+.xmn:has(#rreg) .rwa {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  text-align: start;
+  gap: 4px 10px;
+  padding: 12px 14px;
+  border: 1px dashed rgba(255, 255, 255, .18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .03);
+  cursor: pointer;
+  font-weight: 500;
+}
+.xmn:has(#rreg) .rwa input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #25D366;
+  flex: none;
+}
+.xmn:has(#rreg) .rwa small {
+  flex-basis: 100%;
+  padding-inline-start: 30px;
+  color: #8AA0BE;
+  font-weight: 400;
+}
+
+/* نسيت كلمة المرور */
+.xmn:has(#rreg) .rcd:has(#rlogin) details {
+  margin: 18px 0 0 !important;
+  padding: 0 14px;
+  border: 1px solid var(--lg-line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .03);
+}
+.xmn:has(#rreg) .rcd:has(#rlogin) details summary {
+  padding-block: 12px !important;
+  text-decoration: none !important;
+  color: #9CC3FF;
+  font-weight: 600;
+}
+.xmn:has(#rreg) .rcd:has(#rlogin) details[open] { padding-bottom: 14px; }
+
+/* خطوات الاستخدام أسفل الصفحة */
+.xmn:has(#rreg) .rflow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 26px 0 6px;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+.xmn:has(#rreg) .rflow li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border: 1px solid var(--lg-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .03);
+  font-size: 14px;
+}
+.xmn:has(#rreg) .rflow li::before,
+.xmn:has(#rreg) .rflow li::after { display: none; }
+.xmn:has(#rreg) .rflow li span { color: #8AA0BE; font-size: 13px; }
+.xmn:has(#rreg) .rfoot { text-align: center; }
+
+/* الجوال: عمود واحد */
+@media (max-width: 760px) {
+  .xmn:has(#rreg) .rh { margin-top: 14px; }
+  .xmn:has(#rreg) .rgrid { grid-template-columns: 1fr; gap: 16px; }
+  .xmn:has(#rreg) .rgrid > .rcd { padding: 22px 18px 20px; }
+  .xmn:has(#rreg) .rgrid > .rcd > h2 + p.mut { margin-right: 54px; }
+}
+@media (max-width: 420px) {
+  .xmn:has(#rreg) #rreg { grid-template-columns: 1fr; }
+  .xmn:has(#rreg) .dobw { grid-template-columns: 1fr; }
+  .xmn:has(#rreg) .dobt { grid-column: 1; justify-self: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmn:has(#rreg) .rform button[type="submit"] { transition: none; }
+}
