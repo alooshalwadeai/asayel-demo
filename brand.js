@@ -10,7 +10,8 @@
   var MARK = 'logo-mark.webp?v=1', FULL = 'logo-mhr.webp?v=1', PRINT = 'logo-print.webp?v=1';
   var printSrc = new URL(PRINT, location.href).href;
 
-  function fix(s) { return typeof s === 'string' && s.indexOf('أصايل') >= 0 ? s.replace(RX, CO) : s; }
+  /* «مدير المكتب» اسم حساب موظف يظهر أسفل التقارير؛ يُعرض «مدير الشركة» (بطلب علي) */
+  function fix(s) { return typeof s === 'string' && s.indexOf('مكتب') >= 0 ? s.replace(RX, CO).replace(/مدير\s*المكتب/g, 'مدير الشركة') : s; }
   function fixUrl(u) {
     if (typeof u !== 'string' || u.indexOf('%') < 0) return fix(u);
     try { return u.replace(/([?&]text=)([^&#]*)/, function (m, k, v) { return k + encodeURIComponent(fix(decodeURIComponent(v))); }); } catch (e) { return u; }
