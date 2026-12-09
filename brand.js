@@ -111,6 +111,8 @@
     var st = document.createElement('style');
     /* خلفية بيضاء خلف الشعار: ألوانه (كحلي وذهبي) لا تُقرأ على الخلفيات الداكنة */
     st.textContent = '.brd-logo{display:block;width:auto;max-width:100%;flex:none;object-fit:contain;background:#fff;border-radius:9px;padding:3px 6px;box-sizing:content-box}' +
+      /* أعلى الصفحة الرئيسية: الشعار أعرض من القديم، فكان اسم الشركة يتمدد فوق أزرار القائمة */
+      '.lbr .brd-logo{height:32px!important}@media (min-width:1181px){.lbr{flex-shrink:0}}@media (min-width:1181px) and (max-width:1500px){.lbr>span{display:none}}' +
       '.labl .brd-logo,.ladd .brd-logo,.rlockp .brd-logo{padding:8px 12px;border-radius:14px;margin-inline:auto}' +
       '.brd-z28{background:#fff!important;border-radius:14px;padding:8px 14px;width:auto!important;height:auto!important;display:inline-flex!important;align-items:center;justify-content:center}';
     document.head.appendChild(st);
