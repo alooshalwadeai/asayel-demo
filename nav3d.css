@@ -44,9 +44,13 @@ nav.xn .xhere{display:none}
   nav.xn details.xg.xgon>summary.xgh>small{background:#163F86!important;color:#fff!important;border-bottom-color:#0E2C61}
 
   /* صفحات القسم */
-  nav.xn details.xg>a{background:#fff!important;color:#3A4658!important;border:0!important;border-bottom:3px solid #CBD6E5!important;
-    border-radius:9px!important;margin:6px 0 0!important;margin-inline-start:18px!important;padding:7px 10px!important;
-    min-height:36px;white-space:normal;transition:transform .12s ease}
+  nav.xn details.xg>a{background:#fff!important;color:#0B2A52!important;opacity:1!important;
+    font-size:15px!important;font-weight:700!important;line-height:1.5!important;
+    border:1px solid #C9D4E3!important;border-bottom:3px solid #AFC0D6!important;
+    border-radius:9px!important;margin:6px 0 0!important;margin-inline-start:14px!important;padding:8px 10px!important;
+    min-height:40px;white-space:normal;transition:transform .12s ease}
+  nav.xn details.xg>a::after{content:none!important}
+  nav.xn summary.xgh,nav.xn a.xg1{font-size:15.5px!important;color:#0B2A52!important}
   nav.xn details.xg>a:not(.on):hover{background:#F7FAFF!important;transform:translateY(-1px)}
   nav.xn details.xg>a.on,nav.xn a.xg1.on{background:#F2B544!important;color:#3D2A00!important;border-bottom:4px solid #B07A10!important;transform:translateY(-1px)}
 
