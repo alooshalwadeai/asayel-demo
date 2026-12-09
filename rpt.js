@@ -194,7 +194,7 @@
       'h1{font-size:17px;margin:0 0 4px}.fl{font-size:12px;color:#4A5A70;margin:0 0 10px}table{width:100%;border-collapse:collapse;font-size:11.5px}' +
       'th{background:#0E2747;color:#fff;padding:6px;text-align:start;-webkit-print-color-adjust:exact;print-color-adjust:exact}td{padding:5px 6px;border-bottom:1px solid #D6DEE8}tr:nth-child(even) td{background:#F4F7FB;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
       'thead{display:table-header-group}tr{page-break-inside:avoid}.ft{margin-top:8px;font-size:12px}</style></head><body>' +
-      '<div class="hd"><b>' + esc(CO) + '</b><span>تاريخ الطباعة ' + esc(now) + '</span></div><h1>' + esc(title) + '</h1>' + (fl ? '<p class="fl">' + esc(fl) + '</p>' : '') + tbl +
+      '<div class="hd"><b>' + (window.XP_LOGO_PRINT ? window.XP_LOGO_PRINT(56) : '') + esc(CO) + '</b><span>تاريخ الطباعة ' + esc(now) + '</span></div><h1>' + esc(title) + '</h1>' + (fl ? '<p class="fl">' + esc(fl) + '</p>' : '') + tbl +
       '<p class="ft">' + (D.r.total ? D.r.total(D.L).replace(/<[^>]+>/g, '') + ' · ' : '') + 'عدد الصفوف ' + D.rows.length + '</p></body></html>');
     doc.close();
     setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast('تعذّرت الطباعة'); } setTimeout(function () { f.remove(); }, 60000); }, 300);

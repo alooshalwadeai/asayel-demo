@@ -238,7 +238,7 @@
       'h1{font-size:17px;margin:0 0 8px}h2{font-size:14px;margin:14px 0 6px}table{width:100%;border-collapse:collapse;font-size:11.5px}' +
       'th{background:#0E2747;color:#fff;padding:6px;text-align:start;-webkit-print-color-adjust:exact;print-color-adjust:exact}td{padding:5px 6px;border-bottom:1px solid #D6DEE8}' +
       'thead{display:table-header-group}tr{page-break-inside:avoid}</style></head><body>' +
-      '<div class="hd"><b>' + esc(CO) + '</b><span>تاريخ الطباعة ' + esc(day(today())) + '</span></div><h1>الحسابات · ' + esc(mn) + '</h1>' +
+      '<div class="hd"><b>' + (window.XP_LOGO_PRINT ? window.XP_LOGO_PRINT(56) : '') + esc(CO) + '</b><span>تاريخ الطباعة ' + esc(day(today())) + '</span></div><h1>الحسابات · ' + esc(mn) + '</h1>' +
       '<h2>الملخص</h2>' + tbl(['البند', 'المبلغ (ر.س)'], sum) +
       (d.holders.length ? '<h2>نصيب المساهمين</h2>' + tbl(['المساهم', 'النسبة', 'رأس المال', 'نصيبه'], d.holders.map(function (h) { return [h.name, num(h.pct) + '%', num(h.capital), num(share(d, h))]; })) : '') +
       '<h2>الحركات</h2>' + (rows.length ? tbl(head, rows) : '<p>لا توجد حركات</p>') + '</body></html>');
