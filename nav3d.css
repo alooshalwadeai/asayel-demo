@@ -1,0 +1,58 @@
+/* nav3d.css — القائمة الجانبية بأزرار بارزة (ثلاثية الأبعاد) وإبراز مكانك فيها (طلب علي · 09/12/2026)
+ * القسم المفتوح: زر أزرق مرفوع. الصفحة المفتوحة: زر ذهبي. وشريط «أنت هنا» أعلى القائمة.
+ * الصنفان xgon (القسم الحالي) وxhere (شريط أنت هنا) يضيفهما nav3d.js. */
+
+/* إبراز الصفحة المفتوحة في كل المقاسات */
+nav.xn a.on{background:#F2B544!important;color:#3D2A00!important;font-weight:700!important;
+  border:1px solid #D99A1E!important;border-bottom:4px solid #B07A10!important;border-radius:10px!important;box-shadow:none!important}
+nav.xn a.on::before{content:"";width:8px;height:8px;border-radius:50%;background:#3D2A00;flex:none;display:inline-block;margin-inline-end:2px}
+
+nav.xn .xhere{display:none}
+
+@media (min-width:821px){
+  nav.xn{background:#EEF2F7!important;color:#1E2A3A!important;border-inline-start:1px solid #D9E0EA}
+  nav.xn .xbr strong{color:#0B2A52!important}
+  nav.xn .xbr span{color:#5B6779!important}
+  nav.xn .xgs{gap:10px!important}
+
+  /* شريط «أنت هنا» */
+  nav.xn .xhere{display:flex;align-items:flex-start;gap:6px;background:#FFF6E0;color:#6B4A00;
+    border:1px solid #F2D58A;border-bottom:4px solid #E0B85A;border-radius:12px;padding:9px 12px;
+    font-size:12.5px;line-height:1.6;font-weight:600}
+  nav.xn .xhere b{color:#3D2A00;font-weight:800}
+
+  /* الأقسام */
+  nav.xn details.xg{background:transparent!important;border:0!important;border-radius:14px!important;box-shadow:none!important;padding:0!important}
+  nav.xn summary.xgh,nav.xn a.xg1{background:#fff!important;color:#1E2A3A!important;
+    border:1px solid #DCE3EC!important;border-bottom:4px solid #C3CEDC!important;border-radius:12px!important;
+    box-shadow:none!important;min-height:44px!important;padding:6px 10px!important;font-weight:600!important;
+    transition:transform .12s ease,border-bottom-width .12s ease,background-color .12s ease}
+  nav.xn summary.xgh:hover,nav.xn a.xg1:not(.on):hover{background:#F7FAFF!important;transform:translateY(-1px)}
+  nav.xn summary.xgh:active,nav.xn a.xg1:not(.on):active{transform:translateY(2px);border-bottom-width:2px!important}
+
+  /* أيقونة القسم في بلاطة بارزة */
+  nav.xn .xgh>span{width:28px!important;height:28px;flex:none;display:inline-flex!important;align-items:center;justify-content:center;
+    background:#EAF1FD!important;color:#2D6BD8!important;border-radius:8px!important;border-bottom:2px solid #BFD3F3;padding:0!important;font-size:14px}
+  /* عدد الصفحات */
+  nav.xn .xgh>small{background:#EEF2F7!important;color:#5B6779!important;border-bottom:2px solid #D3DBE6;border-radius:10px!important;padding:1px 8px!important}
+
+  /* القسم الذي أنت فيه */
+  nav.xn details.xg.xgon{background:#E2EAF6!important;border:1px solid #C9D7EE!important;padding:6px!important}
+  nav.xn details.xg.xgon>summary.xgh{background:#2D6BD8!important;color:#fff!important;border-color:#245BBA!important;
+    border-bottom:5px solid #163F86!important;transform:translateY(-2px)}
+  nav.xn details.xg.xgon>summary.xgh>span{background:#fff!important;color:#2D6BD8!important;border-bottom-color:#9CB9EA}
+  nav.xn details.xg.xgon>summary.xgh>small{background:#163F86!important;color:#fff!important;border-bottom-color:#0E2C61}
+
+  /* صفحات القسم */
+  nav.xn details.xg>a{background:#fff!important;color:#3A4658!important;border:0!important;border-bottom:3px solid #CBD6E5!important;
+    border-radius:9px!important;margin:6px 0 0!important;margin-inline-start:18px!important;padding:7px 10px!important;
+    min-height:36px;white-space:normal;transition:transform .12s ease}
+  nav.xn details.xg>a:not(.on):hover{background:#F7FAFF!important;transform:translateY(-1px)}
+  nav.xn details.xg>a.on,nav.xn a.xg1.on{background:#F2B544!important;color:#3D2A00!important;border-bottom:4px solid #B07A10!important;transform:translateY(-1px)}
+
+  nav.xn a.xout{background:#fff!important;color:#A32D2D!important;border:1px solid #F0C9C9!important;border-bottom:4px solid #E3A9A9!important;border-radius:12px!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  nav.xn summary.xgh,nav.xn a{transition:none!important;transform:none!important}
+}
