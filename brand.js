@@ -112,7 +112,13 @@
     /* خلفية بيضاء خلف الشعار: ألوانه (كحلي وذهبي) لا تُقرأ على الخلفيات الداكنة */
     st.textContent = '.brd-logo{display:block;width:auto;max-width:100%;flex:none;object-fit:contain;background:#fff;border-radius:9px;padding:3px 6px;box-sizing:content-box}' +
       /* أعلى الصفحة الرئيسية: الشعار أعرض من القديم، فكان اسم الشركة يتمدد فوق أزرار القائمة */
-      '.lbr .brd-logo{height:32px!important}@media (min-width:1181px){.lbr{flex-shrink:0}}@media (min-width:1181px) and (max-width:1500px){.lbr>span{display:none}}' +
+      /* اسم الشركة كاملًا يظهر دائمًا؛ تحت 1840px لا تتسع أزرار القائمة بجانبه فتُجمع في زر «القائمة» (نفس شكل الشاشات الصغيرة) */
+      '.lbr .brd-logo{height:32px!important}@media (min-width:1181px){.lbr{flex-shrink:0}}' +
+      '@media (min-width:641px) and (max-width:1840px){.ltop{flex-wrap:wrap}}' +
+      '@media (min-width:1181px) and (max-width:1840px){.lmh{display:inline-block;margin-inline-start:auto;order:2}.lpg .ltop .lbr{order:1}.lpg .ltop .lact{order:3}' +
+      '.lmn{order:4;display:none;width:100%;flex-direction:column;align-items:stretch;gap:6px;margin:4px 0 6px;padding:10px;background:#0E2747;border:1px solid rgba(255,255,255,.1);border-radius:18px}.lmn.open{display:flex}' +
+      '.lmb{width:100%;justify-content:flex-start;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.04);font-size:16px}.lmb i{margin-inline-start:auto;font-size:14px}.lmi{display:inline}' +
+      '.lmp{position:static;min-width:0;box-shadow:none;border:0;background:transparent;padding:4px 6px 6px 0;margin-inline-start:14px;border-inline-start:2px solid rgba(61,139,255,.35);border-radius:0}.lmp::before{display:none}}' +
       '.labl .brd-logo,.ladd .brd-logo,.rlockp .brd-logo{padding:8px 12px;border-radius:14px;margin-inline:auto}' +
       '.brd-z28{background:#fff!important;border-radius:14px;padding:8px 14px;width:auto!important;height:auto!important;display:inline-flex!important;align-items:center;justify-content:center}';
     document.head.appendChild(st);
