@@ -271,7 +271,7 @@
     sel.style.cssText = 'width:100%;height:50px;box-sizing:border-box;border:2px solid #D9D2C3;border-radius:14px;font-family:inherit;font-size:17px;font-weight:600;text-align:center;text-align-last:center;padding:0 12px;background:#fff;color:#1F2A24';
     var last = ''; try { last = localStorage.getItem('asayel-who') || ''; } catch (e) { }
     sel.innerHTML = Object.keys(UN).map(function (n) { return '<option' + (n === last ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('');
-    inp.parentNode.insertBefore(sel, inp); inp.maxLength = 6; inp.setAttribute('aria-label', 'الرمز الشخصي');
+    inp.parentNode.insertBefore(sel, inp); inp.maxLength = 12; inp.setAttribute('aria-label', 'الرمز الشخصي');
     f.addEventListener('submit', function (e) {
       e.preventDefault(); e.stopImmediatePropagation();
       var err = box.querySelector('em'), btn = f.querySelector('button'), n = sel.value;
