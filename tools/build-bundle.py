@@ -46,6 +46,7 @@ def main():
               "if(bx.status===200)B=JSON.parse(bx.responseText);}catch(e){B=null}\n"
               "function L(u){var k=u.split('/').pop(),c=B&&B[k];if(c==null){var x=new XMLHttpRequest();"
               "x.open('GET',u,false);x.send();if(x.status!==200)return;c=x.responseText;}"
+              "var P=window.XP_MPATCH&&window.XP_MPATCH[k.split('.')[0]];if(P)P.forEach(function(p){c=c.split(p[0]).join(p[1]);});"
               "{var s=document.createElement('script');s.textContent=c;document.head.appendChild(s);}}\n") % name
     for p in PJS:
         fp = os.path.join(ROOT, p)
