@@ -19,4 +19,7 @@ s = io.open(p, encoding='utf-8').read()
 s2 = re.sub(r'<script src="acc\.js\?v=\d+" defer></script>\n?', '', s)
 if s2 != s:
     io.open(p, 'w', encoding='utf-8', newline='').write(s2)
+# 4) حذف محتوى الصفحات القديمة الوهمية
+import subprocess
+subprocess.check_call([sys.executable, 'tools/strip-old.py'])
 print('تم تجهيز الموقع التجريبي')
