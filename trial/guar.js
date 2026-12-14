@@ -37,9 +37,11 @@
       }, function () { S.busy = false; S.at = Date.now(); S.err = 'تعذّر الاتصال · تأكد من الإنترنت ثم حدّث الصفحة'; paint(true); });
   }
 
+  /* البحث: الأرقام العربية كالإنجليزية، ولا فرق بين أ/ا و ة/ه و ى/ي، وكل كلمة تُطابق وحدها */
+  function norm(t) { return String(t == null ? '' : t).toLowerCase().replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 1632); }).replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/\s+/g, ' ').trim(); }
   function rowsOf(isOut, a) { return S.d.rows.filter(function (r) { return r.inside === !isOut && (!a || ag(r) === a); }); }
   function shown() {
-    var q = S.q.trim().toLowerCase(), L = rowsOf(out(), agent()).filter(function (r) { return !q || [r.ref, r.cust, r.phone, r.worker, r.passport, r.agent, r.nat].join(' ').toLowerCase().indexOf(q) >= 0; });
+    var q = norm(S.q).split(' '), L = rowsOf(out(), agent()).filter(function (r) { var t = norm([r.ref, r.cust, r.phone, r.nid, r.worker, r.passport, r.agent, r.nat].join(' ')); return q.every(function (w) { return t.indexOf(w.replace(/^#/, '')) >= 0; }); });
     /* داخل الضمان: الأقرب انتهاءً أولًا · خارج الضمان: الأحدث خروجًا أولًا */
     return L.sort(function (x, y) { return out() ? y.left - x.left : x.left - y.left; });
   }
@@ -69,7 +71,7 @@
         '<td class="n" data-l="آخر يوم للضمان">' + day(r.end) + '</td><td data-l="الضمان"><span class="gux-left"><b class="' + c + '">' + leftTxt(r) + '</b><i class="gux-bar"><i class="' + c + '" style="width:' + used + '%"></i></i></span></td></tr>';
     }).join('');
     return h + '<section class="gux-p"><div class="gux-ph"><div><h2>' + (isOut ? 'العاملات خارج الضمان' : 'العاملات داخل الضمان') + (a ? ' · ' + esc(a) : '') + '</h2><p class="s">' + L.length + ' من ' + all.length + (isOut ? ' · الأحدث خروجًا من الضمان أولًا' : ' · الأقرب انتهاءً أولًا') + '</p></div>' +
-      '<input id="guxq" type="search" aria-label="بحث" placeholder="بحث بالاسم أو الجوال أو الجواز أو رقم الطلب" value="' + esc(S.q) + '"></div>' +
+      '<input id="guxq" type="search" aria-label="بحث" placeholder="بحث باسم العميل أو رقم الهوية أو الجوال أو العاملة أو رقم الطلب" value="' + esc(S.q) + '"></div>' +
       (L.length ? '<div class="gux-tw"><table class="gux-t"><thead><tr><th>الطلب</th><th>العميل</th><th>العاملة</th><th>الجنسية</th>' + (a ? '' : '<th>الوكيل</th>') + '<th>تاريخ الوصول</th><th>التسليم</th><th>آخر يوم للضمان</th><th>الضمان</th></tr></thead><tbody>' + tb + '</tbody></table></div>'
         : '<div class="gux-empty">' + (all.length ? 'لا توجد نتائج للبحث' : isOut ? 'لا توجد عاملات خارج الضمان · تنتقل العاملة هنا تلقائيًا بعد 90 يومًا من وصولها' : 'لا توجد عاملات داخل الضمان · تظهر العاملة هنا بعد تأكيد وصولها المطار') + '</div>') + '</section>';
   }
@@ -116,7 +118,7 @@
     '.gux-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.gux-card{display:block;border:1px solid #DCE3EC;border-radius:14px;padding:14px;background:#FBFCFE;color:#0B1F3A;text-decoration:none}.gux-card:hover{border-color:#1D5FA8;background:#F3F7FD}.gux-card b{display:block;font-size:16px}.gux-card small{color:#5B6A80}' +
     '.gux-card span{display:block;margin-top:8px}.gux-card i{display:flex;justify-content:space-between;font-style:normal;font-size:14px;padding:4px 0}.gux-card em{font-style:normal;font-weight:800}.gux-card u{display:inline-block;margin-top:6px;text-decoration:none;font-size:12px;font-weight:700;background:#FFF4DB;color:#8A5A00;border-radius:99px;padding:2px 10px}' +
     '.gux-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}.gux-tab{padding:9px 16px;border-radius:10px;border:1px solid #C9D3E0;background:#fff;color:#0B1F3A;font-weight:700;text-decoration:none}.gux-tab.on{background:#1D5FA8;border-color:#1D5FA8;color:#fff}.gux-tab.back{background:transparent;color:#1D5FA8}' +
-    '.gux-ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}#guxq{height:38px;border:1px solid #C9D3E0;border-radius:10px;padding:0 12px;font:inherit;font-size:14px;min-width:300px;margin-bottom:12px;background:#fff;color:#0B1F3A}' +
+    '.gux-ph{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}#guxq{height:38px;border:1px solid #C9D3E0;border-radius:10px;padding:0 12px;font:inherit;font-size:14px;min-width:430px;margin-bottom:12px;background:#fff;color:#0B1F3A}' +
     '.gux-tw{overflow-x:auto}.gux-t{width:100%;border-collapse:collapse;font-size:14px}.gux-t th{background:#0E2747;color:#fff;text-align:start;padding:9px;white-space:nowrap}.gux-t td{padding:9px;border-bottom:1px solid #EEF2F7;color:#0B1F3A;vertical-align:middle}.gux-t td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.gux-t td small{display:block;font-size:12px;color:#5B6A80;text-align:right}.gux-t td a{color:#1D5FA8;font-weight:700}' +
     '.gux-w{font-size:13px;color:#8A5A00;font-weight:700}.gux-left{display:block;min-width:130px}.gux-left b{font-size:13px}.gux-bar{display:block;height:6px;border-radius:99px;background:#E6ECF4;overflow:hidden;margin-top:5px}.gux-bar i{display:block;height:100%;background:#16794A}.gux-bar i.a{background:#D9930D}.gux-bar i.r{background:#B42318}' +
     '.gux-empty{padding:24px;text-align:center;color:#4A5A70;background:#F6F8FB;border-radius:12px}' +
