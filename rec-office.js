@@ -25,6 +25,8 @@ window.XP_OFFMSG = function (ui, t) {
 };
 var MP = window.XP_MPATCH = window.XP_MPATCH || {};
 (MP.z19 = MP.z19 || []).push(
+  /* رقم الاستفسار في رسالتي الوصول للمطار وتذكير الباقي (طلب علي 14/12/2026) */
+  ['للاستفسار: 0533317417', 'للاستفسار: 0555037427'],
   ['I(t,"✅ "+i.cust_name+": "+n[v])', 'I(t,"✅ "+i.cust_name+": "+n[v])&&8===v&&7===i.stage&&window.XP_OFFMSG&&window.XP_OFFMSG(o,i)']
 );
 })();
