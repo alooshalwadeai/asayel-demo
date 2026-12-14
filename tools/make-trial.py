@@ -14,4 +14,9 @@ if tag not in s:
         sys.exit('لم أجد سطر مكتبة Supabase في index.html')
     s = s[:m.end()] + '\n' + tag + s[m.end():]
     io.open(p, 'w', encoding='utf-8', newline='').write(s)
+# 3) صفحة «الحسابات» الجديدة (trial/acc.js من trial/p.js) بدل acc.js القديمة حتى تُعتمد
+s = io.open(p, encoding='utf-8').read()
+s2 = re.sub(r'<script src="acc\.js\?v=\d+" defer></script>\n?', '', s)
+if s2 != s:
+    io.open(p, 'w', encoding='utf-8', newline='').write(s2)
 print('تم تجهيز الموقع التجريبي')
