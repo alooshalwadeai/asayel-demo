@@ -1,0 +1,30 @@
+(function () {
+'use strict';
+/* رسالة واتساب للعميل عند تأكيد «✓ وصلت المكتب» في «متابعة الاستقدام» (طلب علي 14/12/2026).
+   بعد نجاح الانتقال للمرحلة 8 تظهر نافذة فيها الرسالة جاهزة وزر الإرسال على واتساب، مثل رسالة الوصول للمطار.
+   يعدّل z19 قبل تحميله (XP_MPATCH)، فيجب تحميله قبل z19 في p.js. */
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function money(n) { return (+n || 0).toLocaleString('en'); }
+function msg(t) {
+  var m = 'السلام عليكم ' + (t.cust_name || '') + '، معك مكتب أصايل المنصورة بخصوص طلب الاستقدام رقم #' + t.ref + '.\n' +
+    'نبشّرك بوصول العاملة ' + (t.worker_name || '') + ' إلى مكتبنا بسلامة الله.\n';
+  m += t.receipt_method === 'office' ? 'يمكنك استلامها من مكتبنا في نجران – حي الفيصلية، ونرجو التواصل معنا لتحديد موعد الاستلام.'
+    : t.receipt_method === 'delivery' ? 'سنتواصل معك لتحديد موعد ومكان التسليم عن طريق شركة التسليم في مدينتك.'
+    : t.receipt_method === 'sat' ? 'سنرسلها لك عن طريق النقل SAT، وسنرسل لك تفاصيل الرحلة وموعد الوصول.'
+    : 'نرجو التواصل معنا لتحديد موعد الاستلام.';
+  if (+t.cust_due > 0) m += '\nالمتبقي عليك من قيمة العقد: ' + money(t.cust_due) + ' ر.س، نرجو سداده قبل استلام العاملة.';
+  return m + '\nللاستفسار: 0533317417';
+}
+window.XP_OFFMSG = function (ui, t) {
+  if (!ui || !ui.drawer || !t) return;
+  var m = msg(t), ph = String(t.cust_phone || '').replace(/^0/, '966');
+  ui.drawer('💬 إبلاغ العميل بوصول العاملة للمكتب · طلب #' + t.ref,
+    '<div class="z15f"><p class="full">تم تسجيل وصول العاملة <b>' + esc(t.worker_name) + '</b> للمكتب. أرسل الرسالة للعميل <b>' + esc(t.cust_name) + '</b>:</p>' +
+    '<pre class="full z19msg">' + esc(m) + '</pre>' +
+    '<a class="xbt full z19wab" target="_blank" rel="noopener" href="https://wa.me/' + esc(ph) + '?text=' + encodeURIComponent(m) + '">💬 إرسال الرسالة للعميل على واتساب</a></div>');
+};
+var MP = window.XP_MPATCH = window.XP_MPATCH || {};
+(MP.z19 = MP.z19 || []).push(
+  ['I(t,"✅ "+i.cust_name+": "+n[v])', 'I(t,"✅ "+i.cust_name+": "+n[v])&&8===v&&7===i.stage&&window.XP_OFFMSG&&window.XP_OFFMSG(o,i)']
+);
+})();
