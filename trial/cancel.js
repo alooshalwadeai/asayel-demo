@@ -1,13 +1,14 @@
 /* trial/cancel.js · إلغاء العقد بعلامة ✕ في «متابعة الاستقدام» وصفحة «العقود الملغاة» (#/Cancelled) ضمن «الإدارة» · طلب علي 14/12/2026 · الموقع التجريبي فقط حتى يُعتمد.
-   يُحمَّل قبل z18 و z19 (يعدّل القائمة وبطاقة الطلب). الإلغاء بعد العقد في مساند للمدير فقط، وقبله لمن لديه rec_pay (تتحقق منه القاعدة أيضًا).
+   يُحمَّل قبل z17 و z18 و z19 (يعدّل الصلاحيات والقائمة وبطاقة الطلب). الصلاحية: rec_cancel ضمن «مراحل الاستقدام» (تتحقق منها القاعدة أيضًا).
    الدوال: staff_rec_cancel · staff_rec_cancels */
 (function () {
   'use strict';
   if (window.XP_CNL) return; window.XP_CNL = 1;
   var MP = window.XP_MPATCH = window.XP_MPATCH || {};
-  (MP.z18 = MP.z18 || []).push(['["Reports","التقارير والطباعة",["pg_reports"]]', '["Cancelled","العقود الملغاة",["rec_pay"]],["Reports","التقارير والطباعة",["pg_reports"]]']);
+  (MP.z18 = MP.z18 || []).push(['["Reports","التقارير والطباعة",["pg_reports"]]', '["Cancelled","العقود الملغاة",["rec_cancel"]],["Reports","التقارير والطباعة",["pg_reports"]]']);
+  (MP.z17 = MP.z17 || []).push(['["v9","تسليم العاملة للعميل"]', '["v9","تسليم العاملة للعميل"],["rec_cancel","إلغاء العقد (✕) ورؤية العقود الملغاة"]']);
   (MP.z19 = MP.z19 || []).push(
-    ['+h(A(t.stage_at))+"</span>":"")+"</div>"', '+h(A(t.stage_at))+"</span>":"")+window.XP_CNLB(t,C()||F("rec_pay",t.nat)&&!R(t))+"</div>"'],
+    ['+h(A(t.stage_at))+"</span>":"")+"</div>"', '+h(A(t.stage_at))+"</span>":"")+window.XP_CNLB(t,C()||F("rec_cancel",t.nat))+"</div>"'],
     ['function I(t,e){return t.error?', 'window.XP_Z19Q=function(){q(!0);W()};function I(t,e){return t.error?']);
 
   var SB = 'https://rmhkmutxptwdvcorcfyy.supabase.co', K = 'sb_publishable_wJghGm84T-aRdvKZZXmF3Q_zEfYRsM9';
