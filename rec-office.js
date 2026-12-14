@@ -13,7 +13,7 @@ function msg(t) {
     : t.receipt_method === 'sat' ? 'سنرسلها لك عن طريق النقل SAT، وسنرسل لك تفاصيل الرحلة وموعد الوصول.'
     : 'نرجو التواصل معنا لتحديد موعد الاستلام.';
   if (+t.cust_due > 0) m += '\nالمتبقي عليك من قيمة العقد: ' + money(t.cust_due) + ' ر.س، نرجو سداده قبل استلام العاملة.';
-  return m + '\nللاستفسار: 0533317417';
+  return m + '\nللاستفسار: 0555037427';
 }
 window.XP_OFFMSG = function (ui, t) {
   if (!ui || !ui.drawer || !t) return;
