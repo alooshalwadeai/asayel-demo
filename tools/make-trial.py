@@ -24,4 +24,12 @@ import subprocess
 subprocess.check_call([sys.executable, 'tools/strip-old.py'])
 # 5) حذف العاملات والعملاء والحجوزات والمحادثات الوهمية
 subprocess.check_call([sys.executable, 'tools/strip-demo.py'])
+# 6) الشعار الجديد: الصور و brand.js وأيقونة المتصفح
+for f in ('logo-icon.png', 'logo-mark.webp', 'logo-mhr.webp', 'logo-print.webp'):
+    shutil.copyfile('trial/logo/' + f, f)
+shutil.copyfile('trial/brand.js', 'brand.js')
+s = io.open(p, encoding='utf-8').read()
+s = re.sub(r'logo-icon\.png\?v=\w+', 'logo-icon.png?v=h1', s)
+s = re.sub(r'brand\.js\?v=\w+', 'brand.js?v=h1', s)
+io.open(p, 'w', encoding='utf-8', newline='').write(s)
 print('تم تجهيز الموقع التجريبي')
