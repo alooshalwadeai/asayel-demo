@@ -92,7 +92,7 @@
     var t = stat(w), run = 0, ways = [];
     if (Number(w.cash) > 0) ways.push(['cash', 'كاش (' + fmt(w.cash) + ')']); if (Number(w.bank) > 0) ways.push(['bank', 'تحويل (' + fmt(w.bank) + ')']);
     if (ways.length && !ways.some(function (x) { return x[0] === S.o.way; })) S.o.way = ways[0][0];
-    var h = '<section class="sfx-p sfx-s" id="sfxsheet"><div class="sfx-h"><div><h2>كشف ' + esc(w.name) + '</h2><p class="s"><bdi>' + esc(w.passport) + '</bdi> · الكفيل: ' + esc(w.sponsor) + '</p></div><div class="sfx-r"><strong>الباقي لها: ' + fmt(t.b) + ' ر.س</strong><button type="button" class="sfx-b l" data-edit>تعديل البيانات</button><button type="button" class="sfx-b l" data-exp="sheet">طباعة الكشف</button><button type="button" class="sfx-b l" data-close>إغلاق</button></div></div>';
+    var h = '<section class="sfx-p sfx-s" id="sfxsheet"><div class="sfx-h"><div><h2>كشف ' + esc(w.name) + '</h2><p class="s"><bdi>' + esc(w.passport) + '</bdi> · الكفيل: ' + esc(w.sponsor) + '</p></div><div class="sfx-r"><strong>الباقي لها: ' + fmt(t.b) + ' ر.س</strong><button type="button" class="sfx-b l" data-edit>تعديل البيانات</button><button type="button" class="sfx-b l" data-sfp="sheet">طباعة الكشف</button><button type="button" class="sfx-b l" data-close>إغلاق</button></div></div>';
     if (S.edit) h += '<form data-form="edit" class="sfx-g sfx-x">' + fld('e', 'name', 'اسم العاملة', S.e.name, 'maxlength="120"') + fld('e', 'passport', 'رقم الجواز', S.e.passport, 'dir="ltr" maxlength="20"') + fld('e', 'sponsor', 'اسم الكفيل', S.e.sponsor, 'maxlength="120"') + '<button class="sfx-b" data-save>حفظ التعديل</button></form>';
     h += '<form data-form="add" class="sfx-g sfx-x">' + fld('a', 'amount', 'إضافة مبلغ لها (ر.س)', S.a.amount, 'inputmode="decimal"') + sel('a', S.a.way, 'طريقة الدفع', [['cash', 'كاش'], ['bank', 'تحويل']]) + fld('a', 'note', 'السبب', S.a.note, 'maxlength="300"') + '<button class="sfx-b ad" data-save>إضافة إلى رصيدها</button><p class="s" id="sfxplus" role="status">' + plus(w) + '</p></form>';
     if (ways.length) h += '<form data-form="out" class="sfx-g sfx-x">' + fld('o', 'amount', 'تسليم مبلغ لها (ر.س)', S.o.amount, 'inputmode="decimal"') + sel('o', S.o.way, 'يُخصم من رصيدها', ways) + fld('o', 'note', 'السبب', S.o.note, 'maxlength="300"') + '<button class="sfx-b" data-save>تسليم وخصم</button><p class="s" id="sfxafter" role="status">' + after(w) + '</p></form>';
@@ -114,7 +114,7 @@
     var m = main(); if (!m || m.querySelector('.z18lock')) return;
     if (m.querySelector('.sfx') && !force) return;
     var ae = document.activeElement, key = ae && m.contains(ae) ? (ae.id ? '#' + ae.id : ae.dataset && ae.dataset.f ? '[data-f="' + ae.dataset.f + '"]' : '') : '', ps = null; try { ps = ae.selectionStart; } catch (e) { }
-    m.innerHTML = '<div class="sfx"><i class="z28e" style="display:none" aria-hidden="true"></i><header class="xh"><div><h1>الخزنة</h1><p>أمانات العاملات: كم في الخزنة، وكم لكل عاملة</p></div><div class="xha"><button type="button" class="xbt ghost" data-exp="xls">Excel</button><button type="button" class="xbt" data-exp="print">طباعة</button></div></header>' + body() + '</div>';
+    m.innerHTML = '<div class="sfx"><i class="z28e" style="display:none" aria-hidden="true"></i><header class="xh"><div><h1>الخزنة</h1><p>أمانات العاملات: كم في الخزنة، وكم لكل عاملة</p></div><div class="xha"><button type="button" class="xbt ghost" data-sfp="xls">Excel</button><button type="button" class="xbt" data-sfp="print">طباعة</button></div></header>' + body() + '</div>';
     if (key) { var x = m.querySelector(key); if (x) { x.focus(); try { if (ps != null) x.setSelectionRange(ps, ps); } catch (e) { } } }
   }
 
@@ -174,19 +174,21 @@
     else if ('close' in d) { S.open = ''; S.edit = false; S.o = {}; paint(true); }
     else if ('edit' in d) { var w = worker(S.open); S.edit = !S.edit; S.e = { name: w.name, passport: w.passport, sponsor: w.sponsor }; paint(true); }
     else if (d.void) { var n = prompt('سبب إلغاء هذه الحركة؟ تبقى ظاهرة في الكشف ومكتوب عليها «ملغاة».'); if (n == null) return; if (!n.trim()) return toast('اكتب سبب الإلغاء'); call('staff_safe_void', { p_id: Number(d.void), p_note: n }, 'تم إلغاء الحركة'); }
-    else if (d.exp) exp(d.exp);
+    else if (d.sfp) exp(d.sfp);
   });
 
+  /* زر الطباعة هنا data-sfp وليس data-exp: العلامة data-exp تشغّل معها الطباعة العامة القديمة في x.js */
+  function sign(L) { return '<div class="sg">' + L.map(function (x) { return '<div><b>' + x + '</b><span>الاسم:</span><span>التوقيع:</span></div>'; }).join('') + '</div>'; }
   function exp(kind) {
     if (!S.d) return;
     var w = kind === 'sheet' && worker(S.open), title = w ? 'كشف الخزنة · ' + w.name : 'الخزنة', tbl;
-    if (w) tbl = '<p>الجواز: ' + esc(w.passport) + ' · الكفيل: ' + esc(w.sponsor) + ' · الباقي لها: ' + fmt(stat(w).b) + ' ر.س</p>' + table(w, false) + '<p class="sg"><span>توقيع العاملة: ....................</span><span>توقيع الموظف: ....................</span></p>';
+    if (w) tbl = '<p>الجواز: ' + esc(w.passport) + ' · الكفيل: ' + esc(w.sponsor) + ' · الباقي لها: ' + fmt(stat(w).b) + ' ر.س</p>' + table(w, false) + sign(['توقيع العاملة', 'توقيع مسؤول الخزنة', 'توقيع المدير العام']);
     else {
       var L = shown(), c = 0, b = 0, i = 0, o = 0;
       tbl = '<table><thead><tr>' + ['العاملة', 'الجواز', 'الكفيل', 'دخل لها', 'استلمت', 'الباقي كاش', 'الباقي تحويل', 'الباقي لها'].map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>' + L.map(function (x) {
         var t = stat(x); c += Number(x.cash); b += Number(x.bank); i += t.i; o += t.o;
         return '<tr>' + [x.name, x.passport, x.sponsor, fmt(t.i), fmt(t.o), fmt(x.cash), fmt(x.bank), fmt(t.b)].map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('') + '</tr>'; }).join('') +
-        '<tr><td><b>المجموع</b></td><td></td><td></td>' + [i, o, c, b, c + b].map(function (v) { return '<td><b>' + fmt(v) + '</b></td>'; }).join('') + '</tr></tbody></table>';
+        '<tr><td><b>المجموع</b></td><td></td><td></td>' + [i, o, c, b, c + b].map(function (v) { return '<td><b>' + fmt(v) + '</b></td>'; }).join('') + '</tr></tbody></table>' + (kind === 'print' ? sign(['توقيع مسؤول الخزنة', 'توقيع المدير العام']) : '');
     }
     if (kind === 'xls') {
       var l = document.createElement('a');
@@ -195,7 +197,7 @@
     }
     var f = document.createElement('iframe'); f.setAttribute('aria-hidden', 'true'); f.style.cssText = 'position:fixed;width:0;height:0;border:0;left:-9999px'; document.body.appendChild(f);
     var doc = f.contentDocument; doc.open();
-    doc.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>@page{size:A4;margin:12mm}body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#0B1F3A;margin:0}h1{font-size:17px;margin:8px 0}p{font-size:13px}table{width:100%;border-collapse:collapse;font-size:12px}th{background:#0E2747;color:#fff;padding:6px;text-align:start;-webkit-print-color-adjust:exact;print-color-adjust:exact}td{padding:5px 6px;border-bottom:1px solid #D6DEE8}small{display:block}.v .am{text-decoration:line-through}.sg{display:flex;justify-content:space-between;margin-top:40px}thead{display:table-header-group}tr{page-break-inside:avoid}</style></head><body><b>' +
+    doc.write('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>' + esc(title) + '</title><style>@page{size:A4;margin:12mm}body{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;color:#0B1F3A;margin:0}h1{font-size:17px;margin:8px 0}p{font-size:13px}table{width:100%;border-collapse:collapse;font-size:12px}th{background:#0E2747;color:#fff;padding:6px;text-align:start;-webkit-print-color-adjust:exact;print-color-adjust:exact}td{padding:5px 6px;border-bottom:1px solid #D6DEE8}small{display:block}.v .am{text-decoration:line-through}.sg{display:flex;justify-content:space-between;gap:28px;margin-top:44px;page-break-inside:avoid}.sg div{flex:1;max-width:260px;font-size:13px}.sg b{display:block;text-align:center;margin-bottom:8px}.sg span{display:block;border-bottom:1px dotted #0B1F3A;padding-top:20px}thead{display:table-header-group}tr{page-break-inside:avoid}</style></head><body><b>' +
       (window.XP_LOGO_PRINT ? window.XP_LOGO_PRINT(56) : '') + esc(CO) + '</b><h1>' + esc(title) + ' · ' + esc(String(S.d.today).replace(/-/g, '/')) + '</h1>' + tbl + '</body></html>');
     doc.close();
     setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast('تعذّرت الطباعة'); } setTimeout(function () { f.remove(); }, 60000); }, 300);
