@@ -11,7 +11,7 @@
 
   var SB = 'https://rmhkmutxptwdvcorcfyy.supabase.co', K = 'sb_publishable_wJghGm84T-aRdvKZZXmF3Q_zEfYRsM9';
   var CO = 'شركة أصايل المنصورة للاستقدام', WAY = { cash: 'كاش', bank: 'تحويل' };
-  var S = { d: null, busy: false, asked: false, err: '', q: '', open: '', edit: false, saving: false, f: { way: 'cash' }, o: {}, e: {}, found: null, ops: {} };
+  var S = { d: null, busy: false, asked: false, err: '', q: '', open: '', edit: false, saving: false, f: { way: 'cash' }, o: {}, a: { way: 'cash' }, e: {}, found: null, ops: {} };
 
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function on() { return /^#\/Safe(?![A-Za-z])/.test(location.hash || ''); }
@@ -94,9 +94,11 @@
     if (ways.length && !ways.some(function (x) { return x[0] === S.o.way; })) S.o.way = ways[0][0];
     var h = '<section class="sfx-p sfx-s" id="sfxsheet"><div class="sfx-h"><div><h2>كشف ' + esc(w.name) + '</h2><p class="s"><bdi>' + esc(w.passport) + '</bdi> · الكفيل: ' + esc(w.sponsor) + '</p></div><div class="sfx-r"><strong>الباقي لها: ' + fmt(t.b) + ' ر.س</strong><button type="button" class="sfx-b l" data-edit>تعديل البيانات</button><button type="button" class="sfx-b l" data-exp="sheet">طباعة الكشف</button><button type="button" class="sfx-b l" data-close>إغلاق</button></div></div>';
     if (S.edit) h += '<form data-form="edit" class="sfx-g sfx-x">' + fld('e', 'name', 'اسم العاملة', S.e.name, 'maxlength="120"') + fld('e', 'passport', 'رقم الجواز', S.e.passport, 'dir="ltr" maxlength="20"') + fld('e', 'sponsor', 'اسم الكفيل', S.e.sponsor, 'maxlength="120"') + '<button class="sfx-b" data-save>حفظ التعديل</button></form>';
+    h += '<form data-form="add" class="sfx-g sfx-x">' + fld('a', 'amount', 'إضافة مبلغ لها (ر.س)', S.a.amount, 'inputmode="decimal"') + sel('a', S.a.way, 'طريقة الدفع', [['cash', 'كاش'], ['bank', 'تحويل']]) + fld('a', 'note', 'السبب', S.a.note, 'maxlength="300"') + '<button class="sfx-b ad" data-save>إضافة إلى رصيدها</button><p class="s" id="sfxplus" role="status">' + plus(w) + '</p></form>';
     if (ways.length) h += '<form data-form="out" class="sfx-g sfx-x">' + fld('o', 'amount', 'تسليم مبلغ لها (ر.س)', S.o.amount, 'inputmode="decimal"') + sel('o', S.o.way, 'يُخصم من رصيدها', ways) + fld('o', 'note', 'السبب', S.o.note, 'maxlength="300"') + '<button class="sfx-b" data-save>تسليم وخصم</button><p class="s" id="sfxafter" role="status">' + after(w) + '</p></form>';
     return h + '<div class="sfx-tw">' + table(w, true, run) + '</div></section>';
   }
+  function plus(w) { var a = amt(S.a.amount); if (!S.a.amount) return 'اكتب المبلغ ليظهر رصيدها بعد الإضافة'; if (!(a > 0)) return 'اكتب المبلغ بالأرقام'; return 'رصيدها بعد الإضافة: ' + fmt(stat(w).b + a) + ' ر.س'; }
   function after(w) { var a = amt(S.o.amount); if (!S.o.amount) return 'اكتب المبلغ ليظهر الباقي بعد التسليم'; if (!(a > 0)) return 'اكتب المبلغ بالأرقام'; if (a > Number(w[S.o.way])) return 'المبلغ أكبر من رصيدها ' + (S.o.way === 'cash' ? 'الكاش' : 'التحويل') + ' (' + fmt(w[S.o.way]) + ' ر.س)'; return 'الباقي لها بعد التسليم: ' + fmt(stat(w).b - a) + ' ر.س'; }
   function table(w, act) {
     var run = 0;
@@ -136,6 +138,7 @@
     var f = t.dataset.f; if (!f) return; f = f.split('.'); S[f[0]][f[1]] = t.value;
     if (f[0] === 'f' && f[1] === 'passport') lookup();
     if (f[0] === 'f' && (f[1] === 'name' || f[1] === 'sponsor')) S.auto = false;
+    if (f[0] === 'a') { var p = document.getElementById('sfxplus'), v = S.d && worker(S.open); if (p && v) p.textContent = plus(v); }
     if (f[0] === 'o') { var a = document.getElementById('sfxafter'), w = S.d && worker(S.open); if (a && w) a.textContent = after(w); }
   });
   document.addEventListener('submit', function (e) {
@@ -148,7 +151,12 @@
       if (!(f.sponsor || '').trim()) return toast('اكتب اسم الكفيل');
       if (!(a > 0)) return toast('اكتب المبلغ بالأرقام');
       if (!(f.note || '').trim()) return toast('اكتب السبب');
-      call('staff_safe_in', { p_op: op('in', JSON.stringify(f)), p_name: f.name, p_passport: pass(f.passport), p_sponsor: f.sponsor, p_amount: a, p_way: f.way, p_note: f.note }, 'تم حفظ ' + fmt(a) + ' ر.س في الخزنة', function (id) { S.f = { way: f.way }; S.found = null; S.auto = false; S.ops['in'] = null; ln++; S.q = ''; if (S.open !== id) { S.o = {}; S.edit = false; } S.open = id; });
+      call('staff_safe_in', { p_op: op('in', JSON.stringify(f)), p_name: f.name, p_passport: pass(f.passport), p_sponsor: f.sponsor, p_amount: a, p_way: f.way, p_note: f.note }, 'تم حفظ ' + fmt(a) + ' ر.س في الخزنة', function (id) { S.f = { way: f.way }; S.found = null; S.auto = false; S.ops['in'] = null; ln++; S.q = ''; if (S.open !== id) { S.o = {}; S.a = { way: 'cash' }; S.edit = false; } S.open = id; });
+    } else if (t.dataset.form === 'add') {
+      f = S.a; a = amt(f.amount); w = worker(S.open); if (!w) return;
+      if (!(a > 0)) return toast('اكتب المبلغ بالأرقام');
+      if (!(f.note || '').trim()) return toast('اكتب السبب');
+      call('staff_safe_in', { p_op: op('add', w.id + JSON.stringify(f)), p_name: w.name, p_passport: w.passport, p_sponsor: w.sponsor, p_amount: a, p_way: f.way, p_note: f.note }, 'تمت إضافة ' + fmt(a) + ' ر.س إلى رصيدها', function () { S.a = { way: f.way }; S.ops.add = null; });
     } else if (t.dataset.form === 'out') {
       f = S.o; a = amt(f.amount); w = worker(S.open); if (!w) return;
       if (!(a > 0)) return toast('اكتب المبلغ بالأرقام');
@@ -162,7 +170,7 @@
   });
   document.addEventListener('click', function (e) {
     var t = e.target; if (!t.closest || !t.closest('.sfx')) return; var b = t.closest('button'); if (!b) return; var d = b.dataset;
-    if (d.open) { S.open = d.open; S.o = {}; S.edit = false; paint(true); var s = document.getElementById('sfxsheet'); if (s) s.scrollIntoView({ block: 'start' }); }
+    if (d.open) { if (S.open !== d.open) S.a = { way: 'cash' }; S.open = d.open; S.o = {}; S.edit = false; paint(true); var s = document.getElementById('sfxsheet'); if (s) s.scrollIntoView({ block: 'start' }); }
     else if ('close' in d) { S.open = ''; S.edit = false; S.o = {}; paint(true); }
     else if ('edit' in d) { var w = worker(S.open); S.edit = !S.edit; S.e = { name: w.name, passport: w.passport, sponsor: w.sponsor }; paint(true); }
     else if (d.void) { var n = prompt('سبب إلغاء هذه الحركة؟ تبقى ظاهرة في الكشف ومكتوب عليها «ملغاة».'); if (n == null) return; if (!n.trim()) return toast('اكتب سبب الإلغاء'); call('staff_safe_void', { p_id: Number(d.void), p_note: n }, 'تم إلغاء الحركة'); }
@@ -198,7 +206,7 @@
     '.sfx-p{background:#fff;border:1px solid #DCE3EC;border-radius:16px;padding:16px 18px;margin-bottom:14px}.sfx-s{border:2px solid #1D5FA8}.sfx-msg{text-align:center;padding:34px}.sfx-p h2{margin:0 0 2px;font-size:17px;color:#0B1F3A}.sfx-p .s{margin:0 0 12px;color:#5B6A80;font-size:13px}' +
     '.sfx-k{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.sfx-kc{background:#fff;border:1px solid #DCE3EC;border-radius:14px;padding:14px 16px}.sfx-kc span{display:block;font-size:13px;color:#5B6A80}.sfx-kc strong{font-size:26px;font-variant-numeric:tabular-nums}.sfx-kc small{font-size:14px}' +
     '.sfx-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}.sfx-x{background:#F6F8FB;border-radius:12px;padding:14px;margin-bottom:12px}.sfx-x .s{grid-column:1/-1;margin:0}.sfx-f span{display:block;font-size:13px;color:#5B6A80;margin-bottom:4px}.sfx-f input,.sfx-f select,#sfxq{width:100%;box-sizing:border-box;height:42px;border:1px solid #C9D3E0;border-radius:10px;padding:0 12px;font:inherit;font-size:15px;background:#fff;color:#0B1F3A}.sfx-f input[dir=ltr]{text-align:right}.sfx-f input[readonly]{background:#EEF2F8}#sfxq{width:330px;margin-bottom:12px}' +
-    '.sfx-b{height:42px;border:1px solid #1D5FA8;border-radius:10px;background:#1D5FA8;color:#fff;font:inherit;font-weight:700;padding:0 16px;cursor:pointer;white-space:nowrap}.sfx-b:disabled{opacity:.6;cursor:wait}.sfx-b.l{height:36px;background:#fff;color:#1D5FA8;font-size:14px;padding:0 12px}' +
+    '.sfx-b{height:42px;border:1px solid #1D5FA8;border-radius:10px;background:#1D5FA8;color:#fff;font:inherit;font-weight:700;padding:0 16px;cursor:pointer;white-space:nowrap}.sfx-b:disabled{opacity:.6;cursor:wait}.sfx-b.ad{background:#16794A;border-color:#16794A}.sfx-b.l{height:36px;background:#fff;color:#1D5FA8;font-size:14px;padding:0 12px}' +
     '.sfx-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.sfx-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sfx-tw{overflow-x:auto}.sfx-t{width:100%;border-collapse:collapse;font-size:14px}.sfx-t th{background:#0E2747;color:#fff;text-align:start;padding:9px;white-space:nowrap}.sfx-t td{padding:9px;border-bottom:1px solid #EEF2F7;color:#0B1F3A}.sfx-t td.n{white-space:nowrap;font-variant-numeric:tabular-nums}.sfx-t td small{display:block;font-size:12px;color:#5B6A80;text-align:right}.sfx-t td small.r{color:#B42318}.sfx-t tr.on td{background:#F3F7FD}.sfx-t tr.v td{background:#FAFAFB}.sfx-t tr.v .am{text-decoration:line-through}.sfx-c{color:#16794A;font-weight:700;font-size:13px}.sfx-e{padding:24px;text-align:center;color:#4A5A70;background:#F6F8FB;border-radius:12px}' +
     '@media(max-width:1000px){.sfx-k,.sfx-g{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.sfx-t thead{display:none}.sfx-t tr{display:block;border-bottom:1px solid #DCE3EC;padding:8px 0}.sfx-t td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 2px}.sfx-t td[data-l]::before{content:attr(data-l);font-weight:700;color:#5B6A80;white-space:nowrap}#sfxq{width:100%}}@media(max-width:460px){.sfx-g{grid-template-columns:1fr}}';
   document.head.appendChild(st);
