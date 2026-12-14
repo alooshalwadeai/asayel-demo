@@ -22,4 +22,6 @@ if s2 != s:
 # 4) حذف محتوى الصفحات القديمة الوهمية
 import subprocess
 subprocess.check_call([sys.executable, 'tools/strip-old.py'])
+# 5) حذف العاملات والعملاء والحجوزات والمحادثات الوهمية
+subprocess.check_call([sys.executable, 'tools/strip-demo.py'])
 print('تم تجهيز الموقع التجريبي')
