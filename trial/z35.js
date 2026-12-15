@@ -20,19 +20,30 @@ window.XP_Z35TE = function (e) {
   return 'انتهت تجربة النقل: تحولت بتاريخ ' + A(e.date) + ' إلى «' + (ST[e.to] || e.to || '') + '»' + (e.sponsor ? ' · كفيل التجربة: ' + e.sponsor : '');
 };
 
+/* تاريخ النقل بجانب «تم النقل» أينما ظهرت (طلب علي 15/12/2026) */
+window.XP_Z35TD = function (t, sure) {
+  var r = t && t.record || {};
+  if (!sure && (!t || t.archiveKind !== 'transferred')) return '';
+  return ' · ' + (r.transferCompletedDate ? A(r.transferCompletedDate) : 'التاريخ غير مسجل');
+};
+
 /* ── تعديل z31 قبل تحميله ── */
 var MP = window.XP_MPATCH = window.XP_MPATCH || {};
 (MP.z31 = MP.z31 || []).push(
   ['\'<div class="z31sync"><span>🔗 مربوط ببرنامج الإيواء (Floot) · يصل الجديد كل ساعة</span><span>آخر تحديث: <b>\'+m(c.sync?k(c.sync):"—")+\'</b></span><span class="z31mut">الإضافة والتعديل من برنامج الإيواء</span><a class="xbt sm ghost" href="\'+n+\'" target="_blank" rel="noopener">فتح برنامج الإيواء ↗</a></div>\'',
    '\'<div class="z31sync"><span>الإضافة والتعديل من هنا مباشرة</span>\'+(c.can&&c.can.edit?\'<button type="button" class="xbt sm" data-z35="add">➕ إضافة عاملة</button>\':"")+\'</div>\''],
   ['(t.archiveKind?\'<span class="z31ak">\'+m(s[t.archiveKind]||"الأرشيف")+"</span>":"")+"</div>"',
-   '(t.archiveKind?\'<span class="z31ak">\'+m(s[t.archiveKind]||"الأرشيف")+"</span>":"")+"</div>"+(e.trialEnd?\'<p class="z35te">\'+m(window.XP_Z35TE(e.trialEnd))+"</p>":"")+\'<div class="z35act" data-z35slot="\'+t.slot+\'"></div>\''],
+   '(t.archiveKind?\'<span class="z31ak">\'+m((s[t.archiveKind]||"الأرشيف")+window.XP_Z35TD(t))+"</span>":"")+"</div>"+(e.trialEnd?\'<p class="z35te">\'+m(window.XP_Z35TE(e.trialEnd))+"</p>":"")+\'<div class="z35act" data-z35slot="\'+t.slot+\'"></div>\''],
   ['<td><span class="z31st">\'+m(a[r.status]||"—")+"</span>',
    '<td><span class="z31st">\'+m(a[r.status]||"—")+"</span>"+(r.trialEnd?"<small>"+m(window.XP_Z35TE(r.trialEnd))+"</small>":"")+"'],
   ['a[n.status]||"",_(n.dues)', '(a[n.status]||"")+(n.trialEnd?" · "+window.XP_Z35TE(n.trialEnd):""),_(n.dues)'],
   ['["الحالة",a[e.status]]', '["الحالة",(a[e.status]||"")+(e.trialEnd?" · "+window.XP_Z35TE(e.trialEnd):"")]'],
   ['["trial","تحت إجراءات النقل"]', '["trial","تحت إجراءات النقل وتجارب النقل المنتهية"]'],
   ['case"trial":return"transfer"===n.status;', 'case"trial":return"transfer"===n.status||!!n.trialEnd;'],
+  ['<span class="z31tst">\'+g[r]+"</span>', '<span class="z31tst">\'+g[r]+(2===r?m(window.XP_Z35TD(t,1)):"")+"</span>'],
+  ['m(s[t.archiveKind]||"")+"</td></tr>"', 'm((s[t.archiveKind]||"")+window.XP_Z35TD(t))+"</td></tr>"'],
+  ['s[t.archiveKind]||"",n.previousSponsor', '(s[t.archiveKind]||"")+window.XP_Z35TD(t),n.previousSponsor'],
+  ['m(t.archivedAt?s[t.archiveKind]||"الأرشيف":', 'm(t.archivedAt?(s[t.archiveKind]||"الأرشيف")+window.XP_Z35TD(t):'],
   ['function rt(t){', 'window.XP_Z31X={reload:function(){c.at=0;I(!0)},rows:function(){return c.rows||[]},can:function(){return c.can||{}},open:function(s){N(s)},close:H};function rt(t){']
 );
 
