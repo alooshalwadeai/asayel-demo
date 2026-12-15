@@ -2,12 +2,13 @@
    - يستبدل شعار القطرة القديم (M.H.R) بالشعار الرسمي أينما ظهر.
    - يغيّر «مكتب أصايل المنصورة» إلى «شركة أصايل المنصورة للاستقدام» في النصوص ورسائل واتساب.
    - يضع الشعار أعلى أوراق الطباعة التي تفتحها الصفحات في نافذة جديدة.
-   الوحدات المشتركة بين الموقعين لا تُعدَّل؛ هذا الملف يعمل فوقها، فيبقى لكل موقع قراره. */
+   الوحدات المشتركة بين الموقعين لا تُعدَّل؛ هذا الملف يعمل فوقها، فيبقى لكل موقع قراره.
+   الشعار الجديد (الحصان والكرة الأرضية) في كل الصفحات والمطبوعات (طلب علي 15/12/2026). */
 (function () {
   if (window.XP_BRAND) return; window.XP_BRAND = 1;
   var CO = 'شركة أصايل المنصورة للاستقدام';
   var RX = /مكتب\s*أصايل\s*المنصورة(\s*للاستقدام)?/g;
-  var MARK = 'logo-mark.webp?v=1', FULL = 'logo-mhr.webp?v=1', PRINT = 'logo-print.webp?v=1';
+  var MARK = 'logo-mark.webp?v=h1', FULL = 'logo-mhr.webp?v=h1', PRINT = 'logo-print.webp?v=h1';
   var printSrc = new URL(PRINT, location.href).href;
 
   /* «مدير المكتب» اسم حساب موظف يظهر أسفل التقارير؛ يُعرض «مدير الشركة» (بطلب علي) */
@@ -22,11 +23,26 @@
 
   window.XP_LOGO_PRINT = function (h) { return '<img src="' + printSrc + '" alt="" style="height:' + (h || 56) + 'px;vertical-align:middle;margin-inline-end:10px">'; };
 
+  /* طباعة أي جدول من زر «طباعة» العام: كانت بلا شعار */
+  /* أوراق الطباعة داخل إطار مخفي: يُجهَّز مستند الإطار لحظة فتحه */
+  try {
+    var cd = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentDocument');
+    Object.defineProperty(HTMLIFrameElement.prototype, 'contentDocument', { configurable: true, get: function () {
+      var d = cd.get.call(this); if (d && !this.getAttribute('src')) try { patchDoc(d); } catch (e) { } return d; } });
+  } catch (e) { }
+  /* طباعة الصفحة نفسها (مثل تقرير الاستقدام): رأس بالشعار يظهر على الورق فقط */
+  window.addEventListener('beforeprint', function () {
+    if (document.getElementById('brdph') || !/^#\/(?!Landing|Customer|Cust|Home)/.test(location.hash)) return;
+    var d = document.createElement('div'); d.id = 'brdph'; d.innerHTML = window.XP_LOGO_PRINT(64) + '<b>' + CO + '</b>';
+    document.body.insertBefore(d, document.body.firstChild);
+  });
+  window.addEventListener('afterprint', function () { var d = document.getElementById('brdph'); if (d) d.remove(); });
+
   /* ---------- الشعار ---------- */
   function img(sz) {
     var i = document.createElement('img'); i.alt = CO; i.className = 'brd-logo'; i.decoding = 'async';
     if (sz >= 48) { i.src = FULL; i.style.height = Math.round(sz * 1.25) + 'px'; }
-    else { i.src = MARK; i.style.height = Math.max(18, Math.round(sz * 0.92)) + 'px'; }
+    else { i.src = MARK; i.style.height = Math.max(28, Math.round(sz * 1.5)) + 'px'; }
     return i;
   }
   function isOld(svg) {
@@ -89,10 +105,13 @@
     d.write = function () {
       var s = fix([].join.call(arguments, ''));
       if (!done && /<body[^>]*>/i.test(s)) {
+        if (s.indexOf(printSrc) >= 0 || s.indexOf('logo-print') >= 0) { done = true; return w0(s); } /* الشعار موجود أصلًا */
         done = true;
         s = s.replace(/<body[^>]*>/i, function (b) {
-          return b + '<div style="text-align:center;margin:0 0 10px"><img src="' + printSrc + '" alt="' + CO + '" style="height:78px"></div>';
-        });
+          if (s.indexOf('<header><div class="co">') >= 0) return b; /* تقارير الإيواء والأرشيف: الشعار في رأس كل صفحة */
+          return b + '<div style="text-align:center;margin:0 0 10px"><img src="' + printSrc + '" alt="' + CO + '" style="height:78px">' +
+            (s.indexOf('أصايل') < 0 ? '<div style="font-weight:700;font-size:15px">' + CO + '</div>' : '') + '</div>';
+        }).split('<header><div class="co">').join('<header><img src="' + printSrc + '" alt="" style="height:52px;display:block;margin:0 auto 2px"><div class="co">');
       }
       return w0(s);
     };
@@ -104,16 +123,16 @@
   /* أيقونة المتصفح */
   function icon() {
     var l = document.querySelector('link[rel="icon"]');
-    if (l && l.getAttribute('href').indexOf('logo-icon') < 0) l.setAttribute('href', 'logo-icon.png?v=1');
+    if (l && l.getAttribute('href').indexOf('logo-icon') < 0) l.setAttribute('href', 'logo-icon.png?v=h1');
   }
 
   function boot() {
     var st = document.createElement('style');
     /* خلفية بيضاء خلف الشعار: ألوانه (كحلي وذهبي) لا تُقرأ على الخلفيات الداكنة */
-    st.textContent = '.brd-logo{display:block;width:auto;max-width:100%;flex:none;object-fit:contain;background:#fff;border-radius:9px;padding:3px 6px;box-sizing:content-box}' +
+    st.textContent = '#brdph{display:none}@media print{#brdph{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;font-size:18px;color:#0E2747}}.brd-logo{display:block;width:auto;max-width:100%;flex:none;object-fit:contain;background:#fff;border-radius:9px;padding:3px 6px;box-sizing:content-box}' +
       /* أعلى الصفحة الرئيسية: الشعار أعرض من القديم، فكان اسم الشركة يتمدد فوق أزرار القائمة */
       /* اسم الشركة كاملًا يظهر دائمًا؛ تحت 1840px لا تتسع أزرار القائمة بجانبه فتُجمع في زر «القائمة» (نفس شكل الشاشات الصغيرة) */
-      '.lbr .brd-logo{height:32px!important}@media (min-width:1181px){.lbr{flex-shrink:0}}' +
+      '.lbr .brd-logo{height:48px!important}@media (max-width:640px){.lbr .brd-logo{height:40px!important}}@media (min-width:1181px){.lbr{flex-shrink:0}}' +
       '@media (min-width:641px) and (max-width:1840px){.ltop{flex-wrap:wrap}}' +
       '@media (min-width:1181px) and (max-width:1840px){.lmh{display:inline-block;margin-inline-start:auto;order:2}.lpg .ltop .lbr{order:1}.lpg .ltop .lact{order:3}' +
       '.lmn{order:4;display:none;width:100%;flex-direction:column;align-items:stretch;gap:6px;margin:4px 0 6px;padding:10px;background:#0E2747;border:1px solid rgba(255,255,255,.1);border-radius:18px}.lmn.open{display:flex}' +
