@@ -25,8 +25,12 @@
   window.XP_LOGO_PRINT = function (h) { return '<img src="' + printSrc + '" alt="" style="height:' + (h || 56) + 'px;vertical-align:middle;margin-inline-end:10px">'; };
 
   /* طباعة أي جدول من زر «طباعة» العام: كانت بلا شعار */
-  var RP = window.XP_RPATCH = window.XP_RPATCH || {};
-  (RP['x.js'] = RP['x.js'] || []).push(["</style></head><body><h1>شركة أصايل المنصورة · '", "</style></head><body>' + window.XP_LOGO_PRINT(64) + '<h1>شركة أصايل المنصورة · '"]);
+  /* أوراق الطباعة داخل إطار مخفي: يُجهَّز مستند الإطار لحظة فتحه */
+  try {
+    var cd = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentDocument');
+    Object.defineProperty(HTMLIFrameElement.prototype, 'contentDocument', { configurable: true, get: function () {
+      var d = cd.get.call(this); if (d && !this.getAttribute('src')) try { patchDoc(d); } catch (e) { } return d; } });
+  } catch (e) { }
   /* طباعة الصفحة نفسها (مثل تقرير الاستقدام): رأس بالشعار يظهر على الورق فقط */
   window.addEventListener('beforeprint', function () {
     if (document.getElementById('brdph') || !/^#\/(?!Landing|Customer|Cust|Home)/.test(location.hash)) return;
@@ -102,6 +106,7 @@
     d.write = function () {
       var s = fix([].join.call(arguments, ''));
       if (!done && /<body[^>]*>/i.test(s)) {
+        if (s.indexOf(printSrc) >= 0 || s.indexOf('logo-print') >= 0) { done = true; return w0(s); } /* الشعار موجود أصلًا */
         done = true;
         s = s.replace(/<body[^>]*>/i, function (b) {
           if (s.indexOf('<header><div class="co">') >= 0) return b; /* تقارير الإيواء والأرشيف: الشعار في رأس كل صفحة */
