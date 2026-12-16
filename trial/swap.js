@@ -9,11 +9,7 @@
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   /* ---- الموظف: الرسالة ---- */
-  function msg(t) {
-    return 'السلام عليكم ورحمة الله وبركاته\nشركة أصايل المنصورة للاستقدام\n\nمرحبًا ' + (t.cust_name || '') + '،\n' +
-      'العاملة ' + (t.worker_name || '') + ' لم تجتز مرحلة الفحص الطبي، ولذلك نرغب منك التوجه للبرنامج واختيار عاملة أخرى، أو اطلب من الموظف تغييرها لك حسب المواصفات، وذلك لإتمام إجراءاتك في أسرع وقت.\n\n' +
-      'رابط البرنامج: ' + location.origin + '/#/CustomerLogin\n\nوشكرًا.';
-  }
+  function msg(t) { return window.XP_TPL.text('swap', t); } /* النص في trial/jiji.js ويُعدَّل من «الواتساب الذكي وجيجي» */
   function href(t) { return 'https://wa.me/' + String(t.cust_phone || '').replace(/\D/g, '').replace(/^0/, '966') + '?text=' + encodeURIComponent(msg(t)); }
   window.XP_SWAP = {
     link: function (t, sm) { return '<a class="xbt' + (sm ? ' sm' : '') + ' z19wab" target="_blank" rel="noopener" href="' + esc(href(t)) + '">💬 إرسال الرسالة للعميل مرة أخرى</a>'; },

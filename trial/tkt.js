@@ -7,11 +7,7 @@
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function money(n) { return Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: 2 }); }
   function due(t) { return Number(t.cust_due) > 0; }
-  function msg(t) {
-    return 'السلام عليكم ورحمة الله وبركاته\nشركة أصايل المنصورة للاستقدام\n\nمرحبًا ' + (t.cust_name || '') + '،\n' +
-      'العاملة ' + (t.worker_name || '') + ' في مرحلة حجز التذكرة.\n' +
-      'نرجو سداد المبلغ المتبقي عليك: ' + money(t.cust_due) + ' ر.س، لكي يتم الحجز لها في أسرع وقت.\n\nوشكرًا.';
-  }
+  function msg(t) { return window.XP_TPL.text('ticket', t); } /* النص في trial/jiji.js ويُعدَّل من «الواتساب الذكي وجيجي» */
   /* زر البطاقة */
   window.XP_TKTB = function (t) {
     return t.stage === 5 && due(t) ? '<button type="button" class="xbt sm ghost" data-z19st="' + esc(t.id) + '" data-to="6">💬 تذكير العميل بالمتبقي (' + money(t.cust_due) + ' ر.س)</button>' : '';
