@@ -131,7 +131,7 @@
     Staff: { t: 'الموظفون والصلاحيات', r: function () { return head('الموظفون والصلاحيات'); } },
     Accounts: { t: 'الحسابات', r: shell('الحسابات') }, Reports: { t: 'التقارير والطباعة', r: shell('التقارير والطباعة') }, Customers: { t: 'سجل العملاء', r: shell('سجل العملاء') },
     WhatsBot: window.XP_BOT, /* trial/bot.js */
-    WhatsApp: { t: 'الواتساب والرد الآلي', r: later('الواتساب والرد الآلي', 'يبدأ العمل هنا بعد ربط رقم الواتساب الرسمي للمكتب.') },
+    WhatsApp: window.XP_INBOX, /* trial/inbox.js */
     AdsAdmin: window.XP_ADS, /* trial/ads.js */
     Leaves: { t: 'إجازات العاملات', r: later('إجازات العاملات', 'يُفعَّل مع بداية قسم الإيجار.') }
   };

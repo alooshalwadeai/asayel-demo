@@ -100,7 +100,7 @@
   }
   function off(q) { return !!(cfg.over[q] && cfg.over[q].off); }
   function list(y, raw) {
-    if (raw != null) { flush(); if (raw !== TALK) lastQ = raw; }
+    if (raw != null && !window.XP_JJCAP) { flush(); if (raw !== TALK) lastQ = raw; }
     return y.filter(function (it) { return !off(it.q); }).map(function (it) {
       var o = cfg.over[it.q], f = it.a;
       if (o && o.a && LOCK.indexOf(it.q) < 0) f = function () { return toHtml(o.a, it.a('')); };
@@ -109,21 +109,24 @@
     }).concat(cfg.add.filter(function (c) { return !c.off; }).map(function (c) { return { q: c.q, k: [], z: score(c), a: function () { return toHtml(c.a); } }; }));
   }
   function miss(t) {
+    if (window.XP_JJCAP) return ''; /* تجربة الموظف لا تُسجَّل أسئلة بلا جواب */
     var n = norm(t); if (n.length < 4 || Object.keys(cfg.over).some(function (q) { return off(q) && norm(q) === n; })) return '';
     rpc('bot_miss', { p_q: String(t).slice(0, 200) }).catch(function () { }); return '';
   }
   /* «هل تقصد»: إن لم يختر العميل أحد الاقتراحات خلال دقيقة أو خرج، فالسؤال بلا جواب */
   function flush() { if (!wait) return; var w = wait; wait = null; clearTimeout(w.h); miss(w.t); }
-  function mean(t) { flush(); wait = { t: t, h: setTimeout(flush, 60000) }; return ''; }
+  function mean(t) { if (window.XP_JJCAP) return ''; flush(); wait = { t: t, h: setTimeout(flush, 60000) }; return ''; }
   window.addEventListener('pagehide', flush);
   document.addEventListener('click', function (e) { if (wait && e.target.closest && e.target.closest('.z12mean [data-z12q]')) { clearTimeout(wait.h); wait = null; } }, true);
   window.XP_JJ = { LOCK: LOCK, TALK: TALK, BTN: BTN, list: list, miss: miss, mean: mean, off: off, toText: toText, cfg: function () { return cfg; }, set: function (c) { setCfg(c); at = Date.now(); }, rpc: rpc, norm: norm };
   (MP.z12 = MP.z12 || []).push(
-    ['],q=["الطلب","العقد في مساند"', '],_jj=(window.XP_JJY=y,window.XP_JJSAY=function(t){h.push({b:1,h:t}),g(),d(),setTimeout((function(){var t=document.getElementById("z12m");t&&(t.scrollTop=t.scrollHeight)}),30)},0),q=["الطلب","العقد في مساند"'],
+    ['],q=["الطلب","العقد في مساند"', '],_jj=(window.XP_JJASK=P,window.XP_JJY=y,window.XP_JJSAY=function(t){h.push({b:1,h:t}),g(),d(),setTimeout((function(){var t=document.getElementById("z12m");t&&(t.scrollTop=t.scrollHeight)}),30)},0),q=["الطلب","العقد في مساند"'],
     ['var a=y.map((function(t){return{it:t,s:I(t,n,e)}}))', 'var _y=window.XP_JJ.list(y,t),a=_y.map((function(t){return{it:t,s:t.z?t.z(n,e,O):I(t,n,e)}}))'],
     ['var u=y.map(', 'var u=_y.map('],
     ['!/كيني|سواحيل/.test(n))return', '!/كيني|سواحيل/.test(n)&&!(window.XP_JJ.off(y[19].q)&&window.XP_JJ.off(y[20].q)))return'],
     ['"أبشر 🌷 هل تقصد:"+L([y[19],y[20]])', '"أبشر 🌷 هل تقصد:"+L([y[19],y[20]].filter(function(t){return!window.XP_JJ.off(t.q)}))'],
+    /* صندوق الواتساب يأخذ الجواب نفسه دون أن يُكتب في محادثة جيجي */
+    ['if(h.push({t:t}),r&&"function"==typeof r.then)', 'if(window.XP_JJCAP){E=0;window.XP_JJCAP(r);return}if(h.push({t:t}),r&&"function"==typeof r.then)'],
     ['if(a.length)return"ما فهمت قصدك بالضبط', 'if(a.length)return window.XP_JJ.mean(t)+"ما فهمت قصدك بالضبط'],
     ['if(u.length)return"ما فهمت قصدك بالضبط', 'if(u.length)return window.XP_JJ.mean(t)+"ما فهمت قصدك بالضبط'],
     [':"ما قدرت أفهم سؤالك 🌷 أحوّلك لموظف يخدمك:<br>"+', ':window.XP_JJ.miss(t)+"ما قدرت أفهم سؤالك 🌷 أحوّلك لموظف يخدمك:<br>"+window.XP_JJ.BTN+"<br>"+'],
