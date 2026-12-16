@@ -65,6 +65,7 @@
   function set(el, h) { /* لا يُعاد الرسم إلا إن تغيّر شيء، فلا يضيع ما يكتبه العميل */ if (el._h !== h) { el._h = h; el.innerHTML = h; } }
   function tick() {
     var r = route();
+    if (r === 'CustReviews' && !token()) { if (P.out) { P.out = 0; location.hash = '#/StaffLogin'; } else P.out = 1; return; } P.out = 0; /* الصفحة للموظفين فقط */
     if (flag() && ctok()) { flag(false); F.open = true; F.go = true; if (r !== 'Landing') { location.hash = '#/Landing'; return; } }
     if (r === '' || /^(Landing|CustHome|Home)$/.test(r)) {
       var lab = document.getElementById('lab') || document.getElementById('lct0'), s = document.getElementById('lrev');
