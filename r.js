@@ -1,4 +1,4 @@
-(function () {
+/*XP_CLEAN*/(function () {
 'use strict';
 /* recruitment customer portal: phone login, visa, 3-day hold, bank transfer receipt, two-step confirmation */
 var U = window.XP_U; if (!U || !U.CANDS) return;
@@ -18,17 +18,13 @@ if (U.PERMS) [['pay', 'تأكيد السداد (استلام التحويل · �
 if (U.PERM) { U.PERM['خالد (المحاسب)'] = Object.assign(U.PERM['خالد (المحاسب)'] || {}, { pay: 1 }); }
 
 /* data */
-var ACCTS = [{ name: 'محمد بن سعيد آل هتيلة', nid: '1012345678', ph: '0555000111', pw: '13572468', visa: '', naf: 0 }];
+var ACCTS = [{ name: 'محم', nid: '', ph: '', pw: '', visa: '', naf: 0 }];
 function mid(n) { return n ? n.slice(0, 1) + '•••••••' + n.slice(-2) : '—'; }
 function mph(n) { return n ? n.slice(0, 3) + '•••••' + n.slice(-2) : '—'; }
 var CUST = ACCTS.find(a => a.ph === sessionStorage.getItem("asayel-recruit-session")) || null, BANK = null, NAFV = 0;
 try { BANK = localStorage.getItem('asayel-bankimg'); } catch (e) { BANK = null; }
 var now = Date.now();
-var HOLDS = [
-  { ci: 2, cn: 'فهد بن ناصر اليامي', ph: '05•••••214', visa: '1•••••••37', at: now - 1.3 * DAY, st: 'held' },
-  { ci: 8, cn: 'نورة بنت علي آل منصور', ph: '05•••••651', visa: '1•••••••52', at: now - 2.6 * DAY, st: 'review', rc: { n: 'إيصال-تحويل-نورة.jpg', u: '' } },
-  { ci: 5, cn: 'سالم بن محمد الوادعي', ph: '05•••••233', visa: '1•••••••19', at: now - 5 * DAY, st: 'musaned' }
-];
+var HOLDS = [];
 HOLDS.forEach(function (h) { CANDS[h.ci].hold = h; });
 var STN = { held: 'محجوزة · بانتظار التحويل', review: 'إيصال مرفوع · بانتظار المراجعة', musaned: 'تم السداد في مساند · مؤكدة' };
 var STT = { held: 'a', review: 'b', musaned: 'g' };
